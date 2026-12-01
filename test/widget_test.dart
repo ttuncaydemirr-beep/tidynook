@@ -205,6 +205,9 @@ void main() {
 
   testWidgets('bonus card is locked before 12 levels',
       (WidgetTester tester) async {
+    // Outside the winter event, so the winter card's "Play" is not on screen.
+    appNow = () => DateTime(2026, 11, 15, 12);
+    addTearDown(() => appNow = DateTime.now);
     final progress = Progress(lang: 'en', done: <int>{0, 1, 2});
     await _pumpApp(tester, progress);
 
@@ -217,6 +220,9 @@ void main() {
 
   testWidgets('bonus card opens bonus box 1 when unlocked',
       (WidgetTester tester) async {
+    // Outside the winter event, so the winter card's "Play" is not on screen.
+    appNow = () => DateTime(2026, 11, 15, 12);
+    addTearDown(() => appNow = DateTime.now);
     final progress = Progress(
       lang: 'en',
       done: <int>{for (var i = 0; i < 12; i++) i},
