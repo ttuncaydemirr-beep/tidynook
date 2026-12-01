@@ -11,7 +11,7 @@ import 'privacy_page.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-const String supportEmail = 'nilkaren.tuncay.demir@gmail.com';
+const String supportEmail = 'destek@demirgamesstudio.com';
 
 /// The text shown for a purchase event, or null for none (cancelled).
 String? purchaseMessage(AppLocalizations t, PurchaseEventKind kind) {

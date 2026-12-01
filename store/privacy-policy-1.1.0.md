@@ -1,6 +1,6 @@
 # Tidy Nook privacy policy 1.1.0 (web page text)
 
-Same facts as the in-app `privacyText` (lib/l10n/*.arb), in a longer form with a short "Your choices" section. Publish at the privacy policy URL given in Play Console. Contact: nilkaren.tuncay.demir@gmail.com
+Same facts as the in-app `privacyText` (lib/l10n/*.arb), in a longer form with a short "Your choices" section. Publish at the privacy policy URL given in Play Console. Contact: destek@demirgamesstudio.com
 
 Languages: [Türkçe](#türkçe) · [English](#english) · [Deutsch](#deutsch) · [العربية](#العربية)
 
@@ -69,7 +69,7 @@ Bu politika değişirse güncel hâli yeni yürürlük tarihiyle yayımlanır.
 
 ### İletişim
 
-Sorular için: nilkaren.tuncay.demir@gmail.com
+Sorular için: destek@demirgamesstudio.com
 
 ---
 
@@ -138,7 +138,7 @@ If this policy changes, the new version is published with a new effective date.
 
 ### Contact
 
-Questions: nilkaren.tuncay.demir@gmail.com
+Questions: destek@demirgamesstudio.com
 
 ---
 
@@ -207,7 +207,7 @@ Tidy Nook ist für ein allgemeines Publikum gemacht und richtet sich nicht an Ki
 
 ### Kontakt
 
-Fragen an: nilkaren.tuncay.demir@gmail.com
+Fragen an: destek@demirgamesstudio.com
 
 ---
 
@@ -278,7 +278,7 @@ _تاريخ السريان: 15 نوفمبر 2026_
 
 ### التواصل
 
-للأسئلة: nilkaren.tuncay.demir@gmail.com
+للأسئلة: destek@demirgamesstudio.com
 
 </div>
 
