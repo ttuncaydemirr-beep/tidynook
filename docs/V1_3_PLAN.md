@@ -209,3 +209,33 @@ recomputed, full_description <= 4000), `store/products-1.3.0.md` (`winter_pack` 
 | `winterPackPreviewTitle` | What's inside |
 
 No plural keys were needed (all counts are fixed). Existing keys reused by C: `owned`, `buyFor(price)`, `styleN(n)`.
+
+## Contract C 1.3 (C fills this in before finishing)
+
+Status: implemented on branch `claude/awesome-galileo-5odyzr` (the CI workflow now also builds `claude/**`
+branches; their release is `build-claude-<name>`, slashes become dashes). Version `1.3.0+6`. `flutter analyze`
+shows only the 8 old doc-comment infos; `flutter test` 197/197 locally with Flutter 3.47.9. Nothing in
+`lib/game/**`, `lib/l10n/**` or `store/**` was changed.
+
+- **Billing** (`lib/monet/billing.dart`): `Billing.winterPackId = 'winter_pack'` (a test keeps it equal to the game's
+  `winterPackId`) is in `productIds`; `entitlementsFor` returns `winterPack`; `EntitlementSink` gained `bool? winterPack`
+  (the `Progress.setEntitlements` tear-off stays assignable); the constructor takes the cached `winterPack`
+  (`AppServices` passes `progress.winterPack`). The pack does not remove ads.
+- **New file** `lib/ui/winter_pack_ui.dart`: `WinterPackPill`, `showWinterPackOffer(context, ctl, placement:)` (offer card:
+  name, blurb, `winterPackPreviewSvg()`, 3 features, note, No thanks / Buy for price, "Owned" for owners),
+  `showWinterGiftReveal(context)`, `styleLabel(t, v)` (Winter style for style 3), placements `event_card`,
+  `snowman_win`, `shop`.
+- **Controller**: `nextStyle` = `progress.nextStyleOf`; `canOfferWinterPack()`, `winterPackOfferShown(placement)` (cards call
+  `markWinterPackOffered`; the shop row only logs), `buyWinterPack()`; after `completeWinter`, `takeWinterGiftGranted()` logs
+  `winter_gift_granted`.
+- **Placements** (never a pop-up that opens by itself): pill under the winter event card text (non-owners; opening the card
+  counts as today's card offer); the 7th winter box win card shows the secondary line only if `canOfferWinterPack`; the shop
+  row in settings is always there (Owned for owners).
+- **House**: `houseSvg(winterPack:, winterGift:)`; style semantics label uses Winter style; the gift reveal opens once
+  (0.9 s after the house appears, before the reminder question), then `markWinterGiftShown` and sparkles at the fir tree;
+  after a winter pack purchase sparkles on the 5 decorations.
+- **Win card**: style tiles loop over `p.styleChoices(level)` (4th tile only for owners and only on the 6 pieces).
+- **Purchase messages**: success of `winter_pack` says `winterPackThanks`; telemetry `winter_pack_purchase` next to the
+  standard purchase event, `winter_pack_offer_shown` (placement).
+- **Tests**: `test/widget_test.dart` (shop rows, owned, pill and offer card fits 360 x 640, 7th box line once a day, gift
+  reveal once, style cycling, winter tile, house with pack and gift, Arabic 1.5x), `test/monet_services_test.dart` (billing).

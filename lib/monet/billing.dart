@@ -2,6 +2,8 @@
 // NON-consumable products:
 //   remove_ads      no interstitials (rewarded ads stay available as an optional choice; there is no banner)
 //   supporter_pack  everything in remove_ads + the 3rd style of every piece + the puppy
+//   winter_pack     (1.3) Winter Cozy Pack: 5 winter decorations + a winter style for 6 pieces.
+//                   Does NOT remove ads and gives no hints.
 //
 //  - At start (and on restore) Play is asked what the player owns; the result is pushed through the
 //    [Billing.onEntitlements] callback (wire it to Progress.setEntitlements). Progress caches it, so
@@ -55,19 +57,24 @@ class PurchaseEvent {
 }
 
 /// The entitlements that follow from the owned products (pure, unit-tested).
-({bool adsRemoved, bool supporter}) entitlementsFor(Set<String> owned) {
+({bool adsRemoved, bool supporter, bool winterPack}) entitlementsFor(Set<String> owned) {
   final supporter = owned.contains(Billing.supporterId);
-  return (adsRemoved: supporter || owned.contains(Billing.removeAdsId), supporter: supporter);
+  return (
+    adsRemoved: supporter || owned.contains(Billing.removeAdsId),
+    supporter: supporter,
+    winterPack: owned.contains(Billing.winterPackId),
+  );
 }
 
 /// Signature of Progress.setEntitlements, so a tear-off can be passed directly.
-typedef EntitlementSink = void Function({required bool adsRemoved, required bool supporter});
+typedef EntitlementSink = void Function({required bool adsRemoved, required bool supporter, bool? winterPack});
 
 class Billing {
   Billing({
     required this.onEntitlements,
     bool adsRemoved = false,
     bool supporter = false,
+    bool winterPack = false,
     bool? enabled,
   }) : _enabled = enabled ?? MonetEnv.pluginsEnabled {
     if (supporter) {
@@ -75,11 +82,17 @@ class Billing {
     } else if (adsRemoved) {
       _owned.add(removeAdsId);
     }
+    if (winterPack) {
+      _owned.add(winterPackId);
+    }
   }
 
   static const String removeAdsId = 'remove_ads';
   static const String supporterId = 'supporter_pack';
-  static const Set<String> productIds = <String>{removeAdsId, supporterId};
+
+  /// 1.3 Winter Cozy Pack (same id as `winterPackId` in game/winter_pack.dart; a test keeps them equal).
+  static const String winterPackId = 'winter_pack';
+  static const Set<String> productIds = <String>{removeAdsId, supporterId, winterPackId};
 
   /// Receives every entitlement change (wire to Progress.setEntitlements).
   final EntitlementSink onEntitlements;
@@ -102,6 +115,7 @@ class Billing {
   bool owns(String id) => _owned.contains(id) || (id == removeAdsId && _owned.contains(supporterId));
   bool get adsRemoved => entitlementsFor(_owned).adsRemoved;
   bool get supporter => entitlementsFor(_owned).supporter;
+  bool get winterPack => entitlementsFor(_owned).winterPack;
 
   /// Purchase results and restores, for UI messages (snack bars).
   Stream<PurchaseEvent> get events => _events.stream;
@@ -338,7 +352,7 @@ class Billing {
     final after = entitlementsFor(_owned);
     if (before != after) {
       try {
-        onEntitlements(adsRemoved: after.adsRemoved, supporter: after.supporter);
+        onEntitlements(adsRemoved: after.adsRemoved, supporter: after.supporter, winterPack: after.winterPack);
       } catch (e) {
         _log('onEntitlements: $e');
       }
