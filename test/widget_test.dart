@@ -12,6 +12,10 @@ import 'package:tidy_nook/ui/services.dart';
 import 'package:tidy_nook/ui/sounds.dart';
 import 'package:tidy_nook/ui/tasks_sheet.dart';
 import 'package:tidy_nook/ui/widgets.dart';
+import 'package:tidy_nook/ui/win_card.dart';
+import 'package:tidy_nook/ui/house_screen.dart';
+import 'package:tidy_nook/ui/theme.dart';
+import 'package:tidy_nook/l10n/gen/app_localizations.dart';
 
 Future<void> _pumpApp(WidgetTester tester, Progress progress,
     {AppServices? services}) async {
@@ -95,9 +99,12 @@ void main() {
     expect(find.text('Shop'), findsOneWidget);
     expect(find.text('Remove ads'), findsOneWidget);
     expect(find.text('Supporter Pack'), findsOneWidget);
+    expect(find.text('Winter Cozy Pack'), findsOneWidget);
+    expect(find.text('5 winter decorations and a winter style for 6 pieces.'),
+        findsOneWidget);
     expect(find.text('Restore purchases'), findsOneWidget);
     // no price from Play in tests: the plain buy label
-    expect(find.text('Buy'), findsNWidgets(2));
+    expect(find.text('Buy'), findsNWidgets(3));
     // UMP does not require the privacy choices row off-device
     expect(find.text('Privacy choices'), findsNothing);
 
@@ -128,7 +135,16 @@ void main() {
     await _pumpApp(tester, progress);
     await _openSettings(tester);
 
+    // the supporter pack does not include the winter pack
     expect(find.text('Owned'), findsNWidgets(2));
+    expect(find.text('Buy'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    final all = Progress(
+        lang: 'en', supporter: true, adsRemoved: true, winterPack: true);
+    await _pumpApp(tester, all);
+    await _openSettings(tester);
+    expect(find.text('Owned'), findsNWidgets(3));
     expect(find.text('Buy'), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
@@ -510,6 +526,213 @@ void main() {
     expect(find.text('Supporter Pack'), findsNothing); // translated
     expect(tester.takeException(), isNull);
 
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  // 1.3 Winter Cozy Pack ------------------------------------------------------
+
+  testWidgets('winter card: the Cozy Pack pill opens the offer card (non-owners only)',
+      (WidgetTester tester) async {
+    final at = DateTime(2026, 12, 20, 12);
+    final progress = Progress(lang: 'en', done: <int>{0});
+    _fixDate(progress, at);
+    await _pumpApp(tester, progress);
+    final pill = find.text('Cozy Pack');
+    expect(pill, findsOneWidget);
+    expect(progress.canOfferWinterPack(at), isTrue);
+    await tester.ensureVisible(pill);
+    await tester.tap(pill);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Winter Cozy Pack'), findsOneWidget);
+    expect(find.text('5 winter decorations for your house'), findsOneWidget);
+    expect(find.text('A winter style for 6 pieces of furniture'), findsOneWidget);
+    expect(find.text('One-time purchase, kept forever'), findsOneWidget);
+    expect(find.text('Ads and hints stay as they are.'), findsOneWidget);
+    expect(find.text('Buy'), findsOneWidget);
+    // it counts as today's card offer
+    expect(progress.canOfferWinterPack(at), isFalse);
+    expect(tester.takeException(), isNull);
+
+    // the whole card fits a 360 x 640 screen (no scrolling to the buttons)
+    expect(tester.getRect(find.text('No thanks')).bottom, lessThan(640));
+    await tester.tap(find.text('No thanks'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Winter Cozy Pack'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    final owner = Progress(lang: 'en', done: <int>{0}, winterPack: true);
+    _fixDate(owner, at);
+    await _pumpApp(tester, owner);
+    expect(find.text('Winter boxes'), findsOneWidget);
+    expect(find.text('Cozy Pack'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  Future<void> pumpWinCard(WidgetTester tester, GameController ctl) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      theme: buildTheme(Brightness.light),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('en'),
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: WinCard(controller: ctl),
+          ),
+        ),
+      ),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  testWidgets('the 7th winter box win card offers the pack once a day',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final at = DateTime(2026, 12, 20, 12);
+    final progress = Progress(
+        lang: 'en', done: <int>{0}, winterSeason: 2026,
+        winterDone: <int>{0, 1, 2, 3, 4, 5});
+    _fixDate(progress, at);
+    final ctl = GameController(progress: progress, sounds: Sounds.silent());
+    addTearDown(ctl.dispose);
+    ctl.startWinter();
+    ctl.recordWin();
+    expect(ctl.freshSnowman, isTrue);
+    await pumpWinCard(tester, ctl);
+    final line = find.text('Make it even cozier with the Winter Cozy Pack');
+    expect(line, findsOneWidget);
+    expect(progress.canOfferWinterPack(at), isFalse); // recorded for today
+    await tester.tap(line);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('One-time purchase, kept forever'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+
+    // already offered today: no line
+    await pumpWinCard(tester, ctl);
+    expect(find.text('Make it even cozier with the Winter Cozy Pack'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the first winter box grants the gift; the house reveals it once',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final at = DateTime(2026, 12, 20, 12);
+    final progress = Progress(lang: 'en', done: <int>{0});
+    _fixDate(progress, at);
+    final ctl = GameController(progress: progress, sounds: Sounds.silent());
+    addTearDown(ctl.dispose);
+    ctl.startWinter();
+    ctl.recordWin();
+    expect(progress.winterGift, isTrue);
+    expect(progress.winterGiftToReveal, isTrue);
+    expect(progress.takeWinterGiftGranted(), isFalse); // consumed by the controller
+
+    await _pumpApp(tester, progress);
+    await tester.pump(const Duration(milliseconds: 1000));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('A winter gift for you!'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Lovely!'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.text('A winter gift for you!'), findsNothing);
+    expect(progress.winterGiftShown, isTrue);
+    expect(progress.winterGiftToReveal, isFalse);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('house tap cycles through the winter style only with the pack', () {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final progress = Progress(lang: 'en', done: <int>{8}, supporter: true);
+    final ctl = GameController(progress: progress, sounds: Sounds.silent());
+    addTearDown(ctl.dispose);
+    progress.setStyle(8, 2);
+    expect(ctl.nextStyle(8), 0);
+    progress.setEntitlements(adsRemoved: true, supporter: true, winterPack: true);
+    expect(ctl.nextStyle(8), winterStyle);
+    progress.setStyle(8, winterStyle);
+    expect(ctl.nextStyle(8), 0);
+    expect(progress.styleChoices(8), <int>[0, 1, 2, 3]);
+    // a piece without a winter style keeps 3 styles
+    expect(hasWinterStyle(0), isFalse);
+    expect(progress.styleChoices(0), <int>[0, 1, 2]);
+  });
+
+  testWidgets('a level win card shows the winter style tile for owners',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final progress = Progress(
+        lang: 'en', done: <int>{for (var i = 0; i < 8; i++) i}, winterPack: true);
+    _fixDate(progress, DateTime(2026, 6, 10, 12));
+    final ctl = GameController(progress: progress, sounds: Sounds.silent());
+    addTearDown(ctl.dispose);
+    ctl.buildLevel(8);
+    ctl.recordWin();
+    await pumpWinCard(tester, ctl);
+    expect(find.bySemanticsLabel('Winter style'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Winter style'));
+    await tester.pump();
+    expect(progress.styleOf(8), winterStyle);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+
+    progress.setEntitlements(adsRemoved: false, supporter: false, winterPack: false);
+    await pumpWinCard(tester, ctl);
+    expect(find.bySemanticsLabel('Winter style'), findsNothing);
+    expect(progress.styleOf(8), 0); // stored winter style shows as style 1 without the pack
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('house draws the winter pack and the gift without errors',
+      (WidgetTester tester) async {
+    final progress = Progress(
+      lang: 'en',
+      done: <int>{for (var i = 0; i < 45; i++) i},
+      styles: <int, int>{for (final i in winterStylePieces) i: winterStyle},
+      winterPack: true,
+      winterGift: true,
+      winterGiftShown: true,
+    );
+    _fixDate(progress, DateTime(2027, 3, 3, 12)); // all year, without snow
+    await _pumpApp(tester, progress);
+    expect(find.text('Winter boxes'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('Winter style')), findsWidgets);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Arabic winter offer card at 1.5x text fits 360 x 640',
+      (WidgetTester tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final progress = Progress(lang: 'ar', done: <int>{for (var i = 0; i < 12; i++) i});
+    _fixDate(progress, DateTime(2026, 12, 20, 12));
+    await _pumpApp(tester, progress);
+    expect(tester.takeException(), isNull);
+    final ctx = tester.element(find.byType(HouseScreen));
+    final t = AppLocalizations.of(ctx);
+    final pill = find.text(t.winterPackPill);
+    expect(pill, findsOneWidget);
+    await tester.ensureVisible(pill);
+    await tester.tap(pill);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text(t.winterPackName), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    // at 1.5x the card scrolls, and the buy button can still be reached
+    final buy = find.text(t.buy);
+    await tester.ensureVisible(buy);
+    expect(tester.getRect(buy).bottom, lessThan(640));
     await tester.pumpWidget(const SizedBox());
   });
 }

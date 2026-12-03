@@ -244,12 +244,19 @@ class _AppRootState extends State<AppRoot> with WidgetsBindingObserver {
           currency: billing.currencyOf(e.productId),
           value: billing.rawPriceOf(e.productId),
         );
+        if (e.productId == Billing.winterPackId) {
+          _ctl.services.telemetry.logWinterPackPurchase(
+            currency: billing.currencyOf(e.productId),
+            value: billing.rawPriceOf(e.productId),
+          );
+        }
       } catch (_) {}
     }
     if (_ctl.settingsOpen) {
       return; // the settings sheet shows it inline
     }
-    final msg = purchaseMessage(AppLocalizations.of(context), e.kind);
+    final msg =
+        purchaseMessage(AppLocalizations.of(context), e.kind, e.productId);
     if (msg != null) {
       showToast(context, msg);
     }

@@ -6,6 +6,7 @@ import 'package:tidy_nook/game/content.dart';
 import 'package:tidy_nook/game/daily.dart';
 import 'package:tidy_nook/game/progress.dart';
 import 'package:tidy_nook/monet/ad_rules.dart';
+import 'package:tidy_nook/monet/billing.dart' show Billing;
 
 import 'clock.dart';
 import 'services.dart';
@@ -383,6 +384,11 @@ class GameController extends ChangeNotifier {
       final r = progress.completeWinter(winterIndex, at);
       freshSnowman = r.snowman;
       winterFresh = r.fresh;
+      if (progress.takeWinterGiftGranted()) {
+        try {
+          services.telemetry.logWinterGiftGranted();
+        } catch (_) {}
+      }
       try {
         services.telemetry.logEventBoxComplete(winterIndex,
             seconds: secs, fresh: r.fresh, snowman: r.snowman);
@@ -466,16 +472,30 @@ class GameController extends ChangeNotifier {
     progress.setStyle(level, variant);
   }
 
-  /// The next style of [level] that is available (cycles 0 -> 1 -> 2 -> 0).
-  int nextStyle(int level) {
-    final cur = progress.styleOf(level);
-    for (var k = 1; k <= styleCount; k++) {
-      final v = (cur + k) % styleCount;
-      if (progress.styleAvailable(level, v)) {
-        return v;
-      }
+  /// The next style of [level] that is available (cycles 0 -> 1 -> 2 -> 0,
+  /// and through the winter style 3 for Winter Cozy Pack owners).
+  int nextStyle(int level) => progress.nextStyleOf(level);
+
+  /// The Winter Cozy Pack may be offered on a card (win card line) now: not
+  /// owned, the winter event runs and it was not offered on a card today.
+  bool canOfferWinterPack() => progress.canOfferWinterPack(appNow());
+
+  /// Records that a Winter Cozy Pack offer was shown at [placement]
+  /// (event_card | snowman_win | shop) and logs it. Cards count toward the
+  /// once-a-day limit; the always-there shop row does not.
+  void winterPackOfferShown(String placement) {
+    if (placement != 'shop') {
+      progress.markWinterPackOffered(appNow());
     }
-    return cur;
+    try {
+      services.telemetry.logWinterPackOfferShown(placement);
+    } catch (_) {}
+  }
+
+  /// Starts the Play purchase of the Winter Cozy Pack (result on billing.events).
+  void buyWinterPack() {
+    sounds.play('pick');
+    unawaited(services.billing.buy(Billing.winterPackId));
   }
 
   void resetAll() {

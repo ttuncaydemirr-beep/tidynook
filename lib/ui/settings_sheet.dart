@@ -10,14 +10,18 @@ import 'controller.dart';
 import 'privacy_page.dart';
 import 'theme.dart';
 import 'widgets.dart';
+import 'winter_pack_ui.dart' show kWinterPackShop;
 
 const String supportEmail = 'destek@demirgamesstudio.com';
 
 /// The text shown for a purchase event, or null for none (cancelled).
-String? purchaseMessage(AppLocalizations t, PurchaseEventKind kind) {
+String? purchaseMessage(AppLocalizations t, PurchaseEventKind kind,
+    [String productId = '']) {
   switch (kind) {
     case PurchaseEventKind.success:
-      return t.purchaseThanks;
+      return productId == Billing.winterPackId
+          ? t.winterPackThanks
+          : t.purchaseThanks;
     case PurchaseEventKind.pending:
       return t.purchasePending;
     case PurchaseEventKind.failed:
@@ -86,6 +90,9 @@ class _SettingsBodyState extends State<_SettingsBody> {
     try {
       _sub = widget.controller.services.billing.events.listen(_onPurchase);
     } catch (_) {}
+    if (!widget.controller.progress.winterPackOwned) {
+      widget.controller.winterPackOfferShown(kWinterPackShop);
+    }
   }
 
   @override
@@ -100,7 +107,8 @@ class _SettingsBodyState extends State<_SettingsBody> {
     if (!mounted) {
       return;
     }
-    final msg = purchaseMessage(AppLocalizations.of(context), e.kind);
+    final msg =
+        purchaseMessage(AppLocalizations.of(context), e.kind, e.productId);
     if (msg == null) {
       return;
     }
@@ -312,6 +320,15 @@ class _SettingsBodyState extends State<_SettingsBody> {
                   owned: p.supporter || billing.owns(Billing.supporterId),
                   price: billing.priceOf(Billing.supporterId),
                   onBuy: () => _buy(Billing.supporterId),
+                ),
+                const SizedBox(height: 10),
+                _ShopItem(
+                  title: t.winterPackName,
+                  text: t.winterPackShopText,
+                  owned: p.winterPackOwned ||
+                      billing.owns(Billing.winterPackId),
+                  price: billing.priceOf(Billing.winterPackId),
+                  onBuy: () => _buy(Billing.winterPackId),
                 ),
                 const SizedBox(height: 10),
                 Align(
