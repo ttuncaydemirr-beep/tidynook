@@ -40,7 +40,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A 1.3 ve B 1.3 dolu).
 
 ## 3 Aralık akşamı
 - 1.3.0 (6) ana dala alındı (`f7dd907`), CI yeşil, `[play]` ile kapalı teste yüklendi: "PLAY UPLOAD OK".
-- `v1.3.0` etiketi otomatik atılamadı (bu ortamdan etiket gönderimi engelli, Code'da 403, sohbette bağlantı kesiliyor).
-  Tuncay GitHub'dan elle atacak: https://github.com/ttuncaydemirr-beep/tidynook/releases/new (tag `v1.3.0`, target `main`).
+- `v1.3.0` etiketi Tuncay tarafından GitHub'dan elle atıldı (`f7dd907`): https://github.com/ttuncaydemirr-beep/tidynook/releases/tag/v1.3.0
+  Not: bu ortamlardan etiket gönderimi engelli (Code 403, sohbet bağlantı kesiliyor); sonraki sürümlerde de elle atılacak.
 - Onay gelince: telefonda `winter_pack` satın alma + "Satın alımları geri yükle" denemesi (lisans testi, ücretsiz).
 - 1.3'ten sonra: odak kuralı gereği yeni özellik yok, sadece hata düzeltme; üretim başvurusu 12 testçi × 14 gün sonra.
