@@ -18,7 +18,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A 1.3 ve B 1.3 dolu).
   Sohbet tarafı kontrol etti: kapsam, billing (`winter_pack`, `entitlementsFor`), teklif kuralları planla uyumlu.
 - QA bitti (3 Aralık, engelleyici hata yok). Sıradaki: Tuncay "birleştir" derse ana dala alma →
   `[play]` ile kapalı teste yükleme → `v1.3.0` etiketi. Dalın sürümünde web.zip yok; QA için web build gerekir.
-- `winter_pack` Play Console'da oluşturuldu ve etkin (3 Aralık; 174 ülke, seçenek `buy`, 49,99 TL). Mağaza iletişim e-postası destek@demirgamesstudio.com yapıldı (3 Aralık).
+- `winter_pack` Play Console'da oluşturuldu ve etkin (3 Aralık; 174 ülke, seçenek `buy`, 49,99 TL; tr/de/ar çevirileri eklendi; ürün simgesi şimdilik uygulama simgesi). Mağaza iletişim e-postası destek@demirgamesstudio.com yapıldı (3 Aralık).
 - Kış etkinliği 1 Aralık'ta başladı, 15 Ocak'ta bitiyor: paket ne kadar erken çıkarsa o kadar iyi.
 
 ## Altyapı
