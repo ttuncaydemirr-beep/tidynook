@@ -1,4 +1,4 @@
-# Tidy Nook: durum (3 Aralık 2026)
+# Tidy Nook: durum (3 Aralık 2026, öğleden sonra)
 
 ## Yayında / testte
 - Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.2.0 (5)**. Üretim yok (12 testçi × 14 gün şartı).
@@ -12,11 +12,12 @@
 Plan: `docs/V1_3_PLAN.md` (Contract A 1.3 ve B 1.3 dolu).
 - Bitti ve `main`'de: A (süsler, kış stili, hediye çam, sahiplik, şema 5) + B (4 dilde metinler,
   `store/release-notes-1.3.0.txt`, `store/listing-1.3.0.json`, `store/products-1.3.0.md`), destek e-postası değişikliği.
-- **Sıradaki (Tuncay'ın onayını bekliyor): C — arayüz ve satın alma.** Contract A 1.3 "For C" listesi:
-  stil seçicileri (`nextStyleOf`, `styleChoices`), `houseSvg(winterPack:, winterGift:)`, billing'e
-  `winter_pack` + `setEntitlements(winterPack:)`, teklifler (kış kartı hapı; günde bir kart `canOfferWinterPack`;
-  7. kış kutusu satırı; mağaza satırı), hediye gösterimi, telemetri, testler, pubspec 1.3.0+6. Büyük iş (Opus, ~40 dk).
-- Sonra: QA (Sonnet, web build), birleştirme onayı, `[play]` ile kapalı teste yükleme, `v1.3.0` etiketi.
+- C (arayüz ve satın alma) bitti, 3 Aralık, Claude Code: dal `claude/awesome-galileo-5odyzr`, CI yeşil
+  (https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/47071748892). Henüz ana dalda değil.
+  Derleme ayarına `claude/**` dalları eklendi; yayın adlarında `/` → `-`. Ayrıntı: `docs/V1_3_PLAN.md` C notu.
+  Sohbet tarafı kontrol etti: kapsam, billing (`winter_pack`, `entitlementsFor`), teklif kuralları planla uyumlu.
+- Sıradaki (onay bekliyor): QA (Sonnet, web build, ~15–20 dk) → Tuncay "birleştir" derse ana dala alma →
+  `[play]` ile kapalı teste yükleme → `v1.3.0` etiketi. Dalın sürümünde web.zip yok; QA için web build gerekir.
 - Tuncay'ın Play Console işleri: AAB yüklenince `winter_pack` ürününü oluşturmak (metinler `store/products-1.3.0.md`,
   fiyat 49,99 TL, seçenek kimliği `buy`); mağaza iletişim e-postasını destek@demirgamesstudio.com yapmak.
 - Kış etkinliği 1 Aralık'ta başladı, 15 Ocak'ta bitiyor: paket ne kadar erken çıkarsa o kadar iyi.
