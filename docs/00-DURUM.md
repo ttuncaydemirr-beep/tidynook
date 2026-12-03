@@ -8,7 +8,7 @@
 - Ürünler (Play'de etkin): `remove_ads` 59,99 TL, `supporter_pack` 119,99 TL, `winter_pack` 49,99 TL. Satın alma seçeneği kimliği `buy`.
 - AdMob: uygulama `ca-app-pub-3269207938446570~1262405262`, geçiş `…/1070833575`, ödüllü `…/8216881763`.
 
-## 1.3.0 (6): Kış Paketi — YARIM
+## 1.3.0 (6): Kış Paketi — kapalı teste yüklendi (3 Aralık), inceleme bekleniyor
 Plan: `docs/V1_3_PLAN.md` (Contract A 1.3 ve B 1.3 dolu).
 - Bitti ve `main`'de: A (süsler, kış stili, hediye çam, sahiplik, şema 5) + B (4 dilde metinler,
   `store/release-notes-1.3.0.txt`, `store/listing-1.3.0.json`, `store/products-1.3.0.md`), destek e-postası değişikliği.
@@ -37,3 +37,10 @@ Plan: `docs/V1_3_PLAN.md` (Contract A 1.3 ve B 1.3 dolu).
 - meryem.castamo@gmail.com: gelen kutusu dolu, mailler gitmiyor.
 - Bazı widget testleri tarih bağımlıydı; 1 Aralık'ta bonus kartı testleri sabit tarihe bağlandı. Yeni testlerde `appNow`'u sabitleyin.
 - Eski dallar (`v11-*`, `v12-*`, `destek-eposta`, `release-1.0.0-webview`) silinebilir.
+
+## 3 Aralık akşamı
+- 1.3.0 (6) ana dala alındı (`f7dd907`), CI yeşil, `[play]` ile kapalı teste yüklendi: "PLAY UPLOAD OK".
+- `v1.3.0` etiketi otomatik atılamadı (bu ortamdan etiket gönderimi engelli, Code'da 403, sohbette bağlantı kesiliyor).
+  Tuncay GitHub'dan elle atacak: https://github.com/ttuncaydemirr-beep/tidynook/releases/new (tag `v1.3.0`, target `main`).
+- Onay gelince: telefonda `winter_pack` satın alma + "Satın alımları geri yükle" denemesi (lisans testi, ücretsiz).
+- 1.3'ten sonra: odak kuralı gereği yeni özellik yok, sadece hata düzeltme; üretim başvurusu 12 testçi × 14 gün sonra.
