@@ -4,7 +4,7 @@
 - Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.2.0 (5)**. Üretim yok (12 testçi × 14 gün şartı).
 - Katılım bağlantısı: https://play.google.com/apps/testing/com.tidynook.game (testçi e-postaları listede olmalı).
 - 3 Aralık: ekip yönetimi ücretli test grubundaki son yeri Tidy Nook'a verdi; kontroller yapıldı
-  (bonus kutular parayla satılmıyor, sürpriz kutu reklamla ve rastgele değil; hedef yaş 13+ Tuncay teyit edecek).
+  (bonus kutular parayla satılmıyor, sürpriz kutu reklamla ve rastgele değil; hedef yaş 13+ Play Console'da teyit edildi).
 - Ürünler (Play'de etkin): `remove_ads` 59,99 TL, `supporter_pack` 119,99 TL. Satın alma seçeneği kimliği `buy`.
 - AdMob: uygulama `ca-app-pub-3269207938446570~1262405262`, geçiş `…/1070833575`, ödüllü `…/8216881763`.
 
@@ -19,7 +19,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A 1.3 ve B 1.3 dolu).
 - Sıradaki (onay bekliyor): QA (Sonnet, web build, ~15–20 dk) → Tuncay "birleştir" derse ana dala alma →
   `[play]` ile kapalı teste yükleme → `v1.3.0` etiketi. Dalın sürümünde web.zip yok; QA için web build gerekir.
 - Tuncay'ın Play Console işleri: AAB yüklenince `winter_pack` ürününü oluşturmak (metinler `store/products-1.3.0.md`,
-  fiyat 49,99 TL, seçenek kimliği `buy`); mağaza iletişim e-postasını destek@demirgamesstudio.com yapmak.
+  fiyat 49,99 TL, seçenek kimliği `buy`). Mağaza iletişim e-postası destek@demirgamesstudio.com yapıldı (3 Aralık).
 - Kış etkinliği 1 Aralık'ta başladı, 15 Ocak'ta bitiyor: paket ne kadar erken çıkarsa o kadar iyi.
 
 ## Altyapı
