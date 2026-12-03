@@ -45,8 +45,9 @@ class AppServices {
     final billing = Billing(
       adsRemoved: progress.adsRemoved,
       supporter: progress.supporter,
-      onEntitlements: ({required bool adsRemoved, required bool supporter}) {
-        progress.setEntitlements(adsRemoved: adsRemoved, supporter: supporter);
+      winterPack: progress.winterPack,
+      onEntitlements: ({required bool adsRemoved, required bool supporter, bool? winterPack}) {
+        progress.setEntitlements(adsRemoved: adsRemoved, supporter: supporter, winterPack: winterPack);
         ads.entitlementsChanged();
       },
     );

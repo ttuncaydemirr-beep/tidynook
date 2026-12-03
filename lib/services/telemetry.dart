@@ -192,6 +192,21 @@ class Telemetry {
   void logMechanicTutorialSeen(String mechanic, {int level = 0}) =>
       _event('mechanic_tutorial_seen', <String, Object>{'mechanic': mechanic, 'level': level + 1});
 
+  // 1.3 events ---------------------------------------------------------------
+
+  /// The Winter Cozy Pack offer was shown. [placement]: event_card | snowman_win | shop.
+  void logWinterPackOfferShown(String placement) =>
+      _event('winter_pack_offer_shown', <String, Object>{'placement': placement});
+
+  /// The Winter Cozy Pack was bought (in addition to the standard purchase event).
+  void logWinterPackPurchase({String? currency, double? value}) => _event('winter_pack_purchase', <String, Object>{
+        'currency': ?currency,
+        'value': ?value,
+      });
+
+  /// The free winter gift (little fir tree) was granted by the first winter box.
+  void logWinterGiftGranted() => _event('winter_gift_granted', <String, Object>{});
+
   /// A purchase SUCCEEDED (not for pending / cancelled / failed).
   void logPurchase(String productId, {String? currency, double? value}) {
     final fa = _fa;

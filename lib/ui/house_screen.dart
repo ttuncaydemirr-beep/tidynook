@@ -7,6 +7,7 @@ import 'package:tidy_nook/game/content.dart';
 import 'package:tidy_nook/l10n/gen/app_localizations.dart';
 import 'package:tidy_nook/l10n/l10n_ext.dart';
 import 'package:tidy_nook/monet/ad_rules.dart' show kPlacementStreakSave;
+import 'package:tidy_nook/monet/billing.dart';
 
 import 'clock.dart';
 import 'controller.dart';
@@ -15,6 +16,7 @@ import 'rewarded.dart';
 import 'tasks_sheet.dart';
 import 'theme.dart';
 import 'widgets.dart';
+import 'winter_pack_ui.dart';
 
 const double _burstMs = 950;
 
@@ -39,6 +41,7 @@ class _HouseScreenState extends State<HouseScreen>
   String? _toast;
   Timer? _toastTimer;
   Timer? _askTimer;
+  StreamSubscription<PurchaseEvent>? _purchaseSub;
 
   /// House-space area to scroll to when the screen opens (the newest piece).
   Rect? _focus;
@@ -51,6 +54,49 @@ class _HouseScreenState extends State<HouseScreen>
       duration: const Duration(milliseconds: 950),
     );
     _events = widget.controller.takeHouseEvents();
+    try {
+      _purchaseSub =
+          widget.controller.services.billing.events.listen(_onPurchase);
+    } catch (_) {}
+  }
+
+  /// The Winter Cozy Pack was bought: sparkles on its 5 decorations (the
+  /// thank-you message itself comes from the app root / settings sheet).
+  void _onPurchase(PurchaseEvent e) {
+    if (!mounted ||
+        e.kind != PurchaseEventKind.success ||
+        e.productId != Billing.winterPackId) {
+      return;
+    }
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    setState(() {
+      _focus = winterDecorBounds(2);
+      if (!reduce) {
+        _startBurst(<Offset>[
+          for (var d = 0; d < winterDecorCount; d++) winterDecorSpot(d),
+        ]);
+      }
+    });
+    widget.controller.sounds.play('deco');
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToFocus());
+  }
+
+  /// The free winter gift reveal (once), then sparkles at the little fir tree.
+  Future<void> _revealGift() async {
+    if (!mounted) {
+      return;
+    }
+    final p = widget.controller.progress;
+    if (!p.winterGiftToReveal) {
+      return;
+    }
+    widget.controller.sounds.play('room');
+    await showWinterGiftReveal(context);
+    p.markWinterGiftShown();
+    if (!mounted) {
+      return;
+    }
+    _celebrate(winterGiftSpot, winterGiftRect);
   }
 
   @override
@@ -99,9 +145,16 @@ class _HouseScreenState extends State<HouseScreen>
     } else if (ev.tasksDone > 0) {
       _setToast(t.taskFinished);
     }
-    if (ev.askReminder) {
-      _askTimer = Timer(const Duration(milliseconds: 900), () {
-        unawaited(_askReminder());
+    final gift = widget.controller.progress.winterGiftToReveal;
+    if (gift || ev.askReminder) {
+      // the gift reveal first, then (if due) the one-time reminder question
+      _askTimer = Timer(const Duration(milliseconds: 900), () async {
+        if (gift) {
+          await _revealGift();
+        }
+        if (ev.askReminder) {
+          await _askReminder();
+        }
       });
     }
   }
@@ -110,6 +163,7 @@ class _HouseScreenState extends State<HouseScreen>
   void dispose() {
     _toastTimer?.cancel();
     _askTimer?.cancel();
+    unawaited(_purchaseSub?.cancel());
     _scroll.dispose();
     _burst.dispose();
     super.dispose();
@@ -298,6 +352,8 @@ class _HouseScreenState extends State<HouseScreen>
       snow: snowOnHouse(appNow()),
       snowman: p.snowman,
       chestDecors: p.chestDecors,
+      winterPack: p.winterPackOwned,
+      winterGift: p.winterGift,
     );
 
     final taps = <Widget>[];
@@ -311,7 +367,7 @@ class _HouseScreenState extends State<HouseScreen>
           rect: r,
           child: Semantics(
             button: true,
-            label: '${t.decorName(i)}. ${t.styleN(p.styleOf(i) + 1)}',
+            label: '${t.decorName(i)}. ${styleLabel(t, p.styleOf(i))}',
             excludeSemantics: true,
             onTap: () => _tapDecor(i),
             child: GestureDetector(
@@ -481,7 +537,12 @@ class _CardFrame extends StatelessWidget {
     required this.sub,
     this.action,
     this.mark,
+    this.footer,
   });
+
+  /// Extra tappable widget under the card's text (own semantics), e.g. the
+  /// "Cozy Pack" pill on the winter card.
+  final Widget? footer;
 
   final String semanticsLabel;
   final VoidCallback? onTap;
@@ -498,19 +559,14 @@ class _CardFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = TidyColors.of(context);
-    return Semantics(
+    final main = Semantics(
       button: onTap != null,
       enabled: onTap != null,
       label: semanticsLabel,
       excludeSemantics: true,
       onTap: onTap,
       child: Material(
-        color: c.surface,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: c.line, width: 1.5),
-        ),
+        type: MaterialType.transparency,
         child: InkWell(
           onTap: onTap,
           child: ConstrainedBox(
@@ -575,6 +631,31 @@ class _CardFrame extends StatelessWidget {
           ),
         ),
       ),
+    );
+    final f = footer;
+    return Material(
+      color: c.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: c.line, width: 1.5),
+      ),
+      child: f == null
+          ? main
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                main,
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 8, 6),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: f,
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -859,6 +940,7 @@ class _WinterCard extends StatelessWidget {
       sub: sub,
       action: all ? null : t.bonusPlay,
       mark: all ? _check(c) : null,
+      footer: p.winterPackOwned ? null : WinterPackPill(controller: controller),
     );
   }
 }

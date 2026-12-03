@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:tidy_nook/game/progress.dart';
+import 'package:tidy_nook/game/winter_pack.dart' show winterPackId;
 import 'package:tidy_nook/monet/billing.dart';
 import 'package:tidy_nook/monet/consent.dart';
 import 'package:flutter/foundation.dart';
@@ -120,13 +122,45 @@ void main() {
 
   group('billing', () {
     test('entitlements: supporter includes remove_ads', () {
-      expect(entitlementsFor(<String>{}), (adsRemoved: false, supporter: false));
-      expect(entitlementsFor(<String>{Billing.removeAdsId}), (adsRemoved: true, supporter: false));
-      expect(entitlementsFor(<String>{Billing.supporterId}), (adsRemoved: true, supporter: true));
+      expect(entitlementsFor(<String>{}), (adsRemoved: false, supporter: false, winterPack: false));
+      expect(entitlementsFor(<String>{Billing.removeAdsId}), (adsRemoved: true, supporter: false, winterPack: false));
+      expect(entitlementsFor(<String>{Billing.supporterId}), (adsRemoved: true, supporter: true, winterPack: false));
+    });
+
+    test('1.3: the winter pack is its own entitlement (no ads removed, not part of supporter)', () {
+      expect(Billing.winterPackId, winterPackId);
+      expect(Billing.productIds, contains(Billing.winterPackId));
+      expect(entitlementsFor(<String>{Billing.winterPackId}), (adsRemoved: false, supporter: false, winterPack: true));
+      expect(entitlementsFor(<String>{Billing.supporterId, Billing.winterPackId}),
+          (adsRemoved: true, supporter: true, winterPack: true));
+    });
+
+    test('1.3: buying the winter pack pushes winterPack and keeps the other entitlements', () async {
+      final p = Progress();
+      p.setEntitlements(adsRemoved: true, supporter: false);
+      final b = Billing(
+        enabled: true,
+        adsRemoved: p.adsRemoved,
+        supporter: p.supporter,
+        winterPack: p.winterPack,
+        onEntitlements: p.setEntitlements,
+      );
+      expect(b.winterPack, isFalse);
+      await b.debugHandle(<PurchaseDetails>[purchase(Billing.winterPackId, PurchaseStatus.purchased)]);
+      expect(b.winterPack, isTrue);
+      expect(b.owns(Billing.winterPackId), isTrue);
+      expect(p.winterPackOwned, isTrue);
+      expect(p.adsRemoved, isTrue);
+      // a cached owner is known before Play answers
+      final b2 = Billing(onEntitlements: p.setEntitlements, winterPack: true);
+      expect(b2.winterPack, isTrue);
+      expect(b2.adsRemoved, isFalse);
+      b.dispose();
+      b2.dispose();
     });
 
     test('a disabled Billing never throws and reports failures', () async {
-      final b = Billing(onEntitlements: ({required bool adsRemoved, required bool supporter}) {});
+      final b = Billing(onEntitlements: ({required bool adsRemoved, required bool supporter, bool? winterPack}) {});
       final events = <PurchaseEvent>[];
       final sub = b.events.listen(events.add);
       await b.init();
@@ -144,7 +178,7 @@ void main() {
       final pushed = <({bool adsRemoved, bool supporter})>[];
       final b = Billing(
         enabled: true,
-        onEntitlements: ({required bool adsRemoved, required bool supporter}) =>
+        onEntitlements: ({required bool adsRemoved, required bool supporter, bool? winterPack}) =>
             pushed.add((adsRemoved: adsRemoved, supporter: supporter)),
       );
       final events = <PurchaseEvent>[];
@@ -180,7 +214,7 @@ void main() {
 
     test('cached entitlements are known before Play answers', () {
       final b = Billing(
-        onEntitlements: ({required bool adsRemoved, required bool supporter}) {},
+        onEntitlements: ({required bool adsRemoved, required bool supporter, bool? winterPack}) {},
         adsRemoved: true,
       );
       expect(b.adsRemoved, isTrue);

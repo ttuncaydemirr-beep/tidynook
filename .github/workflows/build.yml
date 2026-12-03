@@ -7,7 +7,7 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches: [ main, 'v12-*', 'v13-*' ]
+    branches: [ main, 'v12-*', 'v13-*', 'claude/**' ]
 
 permissions:
   contents: write
@@ -192,7 +192,7 @@ jobs:
         run: |
           FLUTTER_VER=$(flutter --version | head -n 1)
           # main publishes "latest-build"; a team branch such as v11-a publishes "build-v11-a".
-          if [ "$GITHUB_REF_NAME" = "main" ]; then TAG=latest-build; else TAG="build-$GITHUB_REF_NAME"; fi
+          if [ "$GITHUB_REF_NAME" = "main" ]; then TAG=latest-build; else TAG="build-${GITHUB_REF_NAME//\//-}"; fi
           gh release delete "$TAG" --yes --cleanup-tag || true
           EXTRA=""
           # team branches also get the build logs (minSdk/compileSdk, plugin warnings, 16 KB check) for review
@@ -239,7 +239,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/logs"
           (cd "$RUNNER_TEMP/logs" && zip -qr "$RUNNER_TEMP/ci-logs.zip" . ) || true
-          if [ "$GITHUB_REF_NAME" = "main" ]; then TAG=ci-logs; else TAG="ci-logs-$GITHUB_REF_NAME"; fi
+          if [ "$GITHUB_REF_NAME" = "main" ]; then TAG=ci-logs; else TAG="ci-logs-${GITHUB_REF_NAME//\//-}"; fi
           gh release delete "$TAG" --yes --cleanup-tag || true
           gh release create "$TAG" "$RUNNER_TEMP"/logs/*.txt --target "$GITHUB_SHA" --prerelease --title "CI logs $GITHUB_REF_NAME" \
             --notes "Failed build ${GITHUB_SHA::7}." || true

@@ -16,6 +16,7 @@ import 'controller.dart';
 import 'rewarded.dart';
 import 'theme.dart';
 import 'widgets.dart';
+import 'winter_pack_ui.dart';
 
 /// The card that appears after a box is tidy (level: style picker, daily:
 /// reward + week, bonus: progress toward the next 3rd style).
@@ -32,7 +33,28 @@ class _WinCardState extends State<WinCard> {
   bool _leaving = false;
   bool _offerBusy = false;
 
+  /// The secondary Winter Cozy Pack line on the 7th winter box's win card
+  /// (decided once when the card appears; at most once a day).
+  bool _packLine = false;
+
   GameController get controller => widget.controller;
+
+  @override
+  void initState() {
+    super.initState();
+    final ctl = controller;
+    if (ctl.isWinter &&
+        (ctl.freshSnowman ||
+            (ctl.winterFresh &&
+                ctl.progress.winterDoneCount(appNow()) >= winterLevelCount)) &&
+        ctl.canOfferWinterPack()) {
+      _packLine = true;
+      // after the first frame: it saves and notifies listeners
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.winterPackOfferShown(kWinterPackSnowmanWin);
+      });
+    }
+  }
 
   /// Next / See house. Double taps are ignored; there is never a spinner.
   Future<void> _leave({required bool next, bool toBonus = false}) async {
@@ -98,8 +120,9 @@ class _WinCardState extends State<WinCard> {
     final t = AppLocalizations.of(context);
     final p = controller.progress;
     final available = p.styleAvailable(level, v);
-    final label =
-        available ? t.styleN(v + 1) : '${t.styleN(v + 1)}. ${t.surpriseTitle}';
+    final label = available
+        ? styleLabel(t, v)
+        : '${styleLabel(t, v)}. ${t.surpriseTitle}';
     return Semantics(
       button: true,
       selected: cur == v,
@@ -239,7 +262,7 @@ class _WinCardState extends State<WinCard> {
       belowPicker = Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          for (var v = 0; v < styleCount; v++) ...<Widget>[
+          for (final v in p.styleChoices(i)) ...<Widget>[
             if (v > 0) const SizedBox(width: 8),
             _styleTile(context, i, v, cur),
           ],
@@ -332,6 +355,25 @@ class _WinCardState extends State<WinCard> {
                     ),
             ),
             if (daily) _WeekRow(progress: controller.progress),
+            if (_packLine && !p.winterPackOwned)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Center(
+                  child: PillButton(
+                    label: t.winterPackSnowmanLine,
+                    semanticLabel:
+                        '${t.winterPackName}. ${t.winterPackSnowmanLine}',
+                    kind: PillKind.secondary,
+                    small: true,
+                    icon: svgIcon(snowflakeSvg(c.fg), size: 16),
+                    onTap: () {
+                      controller.sounds.play('pick');
+                      unawaited(showWinterPackOffer(context, controller,
+                          placement: kWinterPackSnowmanWin, logged: true));
+                    },
+                  ),
+                ),
+              ),
             if (controller.winTasksDone > 0)
               _TaskChip(
                 text: p.tasksAllDone(appNow()) ? t.tasksAllDone : t.taskFinished,
