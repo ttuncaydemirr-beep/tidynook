@@ -1,4 +1,4 @@
-# Tidy Nook: durum (3 Aralık 2026, akşam)
+# Tidy Nook: durum (5 Aralık 2026)
 
 ## Yayında / testte
 - Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.3.0 (6)**. Üretim yok (12 testçi × 14 gün şartı).
@@ -19,7 +19,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - `v1.3.0` etiketi Tuncay tarafından GitHub'dan elle atıldı (`f7dd907`): https://github.com/ttuncaydemirr-beep/tidynook/releases/tag/v1.3.0
   Not: bu ortamlardan etiket gönderimi engelli (Code 403, sohbet bağlantı kesiliyor); sonraki sürümlerde de etiketi Tuncay elle atacak.
 - Kış etkinliği 1 Aralık–15 Ocak. Testçiler 1.3.0'ı alınca kış paketi satın alma akışını gerçek cihazda denemeli.
-- İnceleme onaylanınca: telefonda `winter_pack` satın alma + "Satın alımları geri yükle" denemesi (lisans testi, ücretsiz).
+- 5 Aralık: Tuncay 1.3.0'ı telefonda denedi, "çalışıyor, sorun yok".
 - 1.3'ten sonra: odak kuralı gereği yeni özellik yok, sadece hata düzeltme; üretim başvurusu 12 testçi × 14 gün sonra.
 - Banner reklam konusu 5 Aralık Cumartesi 17:00'de yeniden değerlendirilecek (şimdilik kural: banner yok).
 
@@ -38,6 +38,5 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 ## Açık konular
 - meryem.castamo@gmail.com: gelen kutusu dolu, mailler gitmiyor.
 - Bazı widget testleri tarih bağımlıydı; 1 Aralık'ta bonus kartı testleri sabit tarihe bağlandı. Yeni testlerde `appNow`'u sabitleyin.
-- Eski dallar (`v11-a/b/c/d/m`, `v12-a/b/c`, `destek-eposta`, `release-1.0.0-webview`) tamamen `main`'de, silinmeyi bekliyor (Tuncay onayı gerekli).
-  `v13-a`, `v13-b`, `v13-eposta`, `claude/awesome-galileo-5odyzr`, `claude/charming-goodall-iitrl5` de artık `main`'de / bu dalda; onlar da silinebilir.
-  `v1.3.0` etiketine dokunulmayacak. Eski `build-*` ve `ci-logs-*` sürümleri de temizlenebilir.
+- Eski dallar 5 Aralık'a kadar silindi. Kalanlar: `sohbet/durum-notu`, `claude/charming-goodall-iitrl5` (ikisi de `main`'de, silinebilir).
+  `v1.3.0` etiketine dokunulmayacak. Eski `build-*` ve `ci-logs-*` sürümleri temizlenebilir.
