@@ -34,5 +34,5 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 ## Açık konular
 - meryem.castamo@gmail.com: gelen kutusu dolu, mailler gitmiyor.
 - Bazı widget testleri tarih bağımlıydı; 1 Aralık'ta bonus kartı testleri sabit tarihe bağlandı. Yeni testlerde `appNow`'u sabitleyin.
-- Eski dallar (`v11-a/b/c/d/m`, `v12-a/b/c`, `destek-eposta`, `release-1.0.0-webview`) tamamen `main`'de, silinmeyi bekliyor (Tuncay onayı gerekli).
-  `v13-a`, `v13-b`, `v13-eposta`, `claude/awesome-galileo-5odyzr` de artık `main`'de; onlar da silinebilir.
+- Eski dallar 5 Aralık'ta silindi. Kalan dallar: `main`, `sohbet/durum-notu`, `claude/charming-goodall-iitrl5`.
+  Eski `build-*` / `ci-logs-*` sürümleri hâlâ duruyor (zararsız, istenirse silinir; `v1.3.0`, `latest-build`, `play-log` kalmalı).
