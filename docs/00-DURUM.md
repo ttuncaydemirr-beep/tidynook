@@ -16,7 +16,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - Play: versionCode 6 alpha kanalına yüklendi, 4 dilde sürüm notlarıyla (3 Aralık 13:49 UTC, `PLAY UPLOAD OK`).
 - `winter_pack` Play Console'da etkin (174 ülke, seçenek `buy`, 49,99 TL; tr/de/ar çevirileri var; ürün simgesi şimdilik uygulama simgesi).
 - Mağaza iletişim e-postası destek@demirgamesstudio.com (3 Aralık).
-- **Yapılacak:** `v1.3.0` etiketi henüz atılmadı (`f7dd907` üzerine).
+- `v1.3.0` etiketi ve sürümü `f7dd907` üzerinde: https://github.com/ttuncaydemirr-beep/tidynook/releases/tag/v1.3.0
 - Kış etkinliği 1 Aralık–15 Ocak. Testçiler 1.3.0'ı alınca kış paketi satın alma akışını gerçek cihazda denemeli.
 
 ## Altyapı
