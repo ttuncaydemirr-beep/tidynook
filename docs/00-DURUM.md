@@ -23,6 +23,11 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - 1.3'ten sonra: odak kuralı gereği yeni özellik yok, sadece hata düzeltme; üretim başvurusu 12 testçi × 14 gün sonra.
 - Banner reklam konusu 5 Aralık Cumartesi 17:00'de yeniden değerlendirilecek (şimdilik kural: banner yok).
 
+## Reklam denetimi (7 Aralık)
+- Google'ın resmî reklam skill'leri `.claude/skills/` altına eklendi (dal `claude/google-ads-skills`, ana dala alınmadı). Kaynak notu: `.claude/skills/KAYNAK-google-skills.md`.
+- `google-mobile-ads-validate` ile denetim: `docs/REKLAM-DENETIMI-1.3.0.md`. Engelleyici hata yok. Bu denetim Yayın Öncesi Kontrol'ün reklam maddesi yerine geçer.
+- Açık iş (Tuncay onayı bekliyor): gerçek reklam kimliklerini depodan çıkarıp GitHub Secrets'a taşımak.
+
 ## Altyapı
 - Derleme sadece GitHub Actions'ta (Flutter 3.47.9, kimse yerelde derleyemez). `pubspec.lock` sabit, CI `--enforce-lockfile` kullanır.
 - Başarısız CI günlükleri: `https://github.com/ttuncaydemirr-beep/tidynook/releases/download/ci-logs-<dal>/<analyze|test|build-aab|pub-get>.txt`
