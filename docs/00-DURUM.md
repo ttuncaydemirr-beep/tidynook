@@ -1,4 +1,4 @@
-# Tidy Nook: durum (3 Aralık 2026, akşam)
+# Tidy Nook: durum (7 Aralık 2026)
 
 ## Yayında / testte
 - Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.3.0 (6)**. Üretim yok (12 testçi × 14 gün şartı).
@@ -22,6 +22,17 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - İnceleme onaylanınca: telefonda `winter_pack` satın alma + "Satın alımları geri yükle" denemesi (lisans testi, ücretsiz).
 - 1.3'ten sonra: odak kuralı gereği yeni özellik yok, sadece hata düzeltme; üretim başvurusu 12 testçi × 14 gün sonra.
 - Banner reklam konusu 5 Aralık Cumartesi 17:00'de yeniden değerlendirilecek (şimdilik kural: banner yok).
+
+## Reklam denetimi (7 Aralık)
+- Google'ın resmî reklam skill'leri `.claude/skills/` altına eklendi ve `main`'e alındı (Tuncay onayı, 7 Aralık). Kaynak notu: `.claude/skills/KAYNAK-google-skills.md`.
+- `google-mobile-ads-validate` ile denetim: `docs/REKLAM-DENETIMI-1.3.0.md`. Engelleyici hata yok. Bu denetim Yayın Öncesi Kontrol'ün reklam maddesi yerine geçer.
+- Gerçek reklam kimliklerinin depoda olması: **bilinen, planlı; başvurudan sonra** (aşağıdaki listede).
+- Geçiş reklamında Tidy Nook'un kendi kuralı geçerli; skill'deki öneri yüzünden değişiklik yok (Tuncay kararı, 7 Aralık).
+
+## Üretim onayından sonraki ilk güncellemede yapılacaklar
+- Reklam kimliklerini GitHub Secrets'a taşı (stüdyo kararı, 7 Aralık): `ADMOB_APP_ID`, `ADMOB_INTERSTITIAL_ID`, `ADMOB_REWARDED_ID`.
+  Derleme bunları Secrets'tan alır; `lib/monet/ads_config.dart`, `android/app/src/main/res/values/ads.xml` ve bu dosyadaki
+  ("Yayında / testte" → AdMob satırı) ile `docs/REKLAM-DENETIMI-1.3.0.md` içindeki gerçek kimlikler silinir; eski açıklama satırları düzeltilir. Ayrıntı: `docs/REKLAM-DENETIMI-1.3.0.md`.
 
 ## Altyapı
 - Derleme sadece GitHub Actions'ta (Flutter 3.47.9, kimse yerelde derleyemez). `pubspec.lock` sabit, CI `--enforce-lockfile` kullanır.
