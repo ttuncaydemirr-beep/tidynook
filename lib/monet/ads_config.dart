@@ -1,12 +1,9 @@
 // AdMob ad unit IDs and the Play product IDs, all in one place (ported from Arrowtile's ads_config.dart).
 //
-// TODO(owner): Tidy Nook has no AdMob app yet, so every ID below is one of Google's public TEST IDs
-// (https://developers.google.com/admob/flutter/test-ads). Test ads are safe to show to real players
-// (they earn nothing and break no policy), so a release that still has them simply earns nothing.
+// Release builds use the real Tidy Nook AdMob units (owner, 2026-11-14); the AdMob APP ID is in
+// android/app/src/main/res/values/ads.xml. Planned: move all real IDs to GitHub Secrets in the first update
+// after production approval (docs/REKLAM-DENETIMI-1.3.0.md).
 // Tidy Nook shows NO banner (owner's Banner Decisions doc), so there is no banner unit at all.
-// When the AdMob app and its two ad units exist (docs/MONETIZATION.md, "Owner checklist"):
-//   1. paste the two unit IDs into [releaseInterstitialId] and [releaseRewardedId];
-//   2. paste the AdMob APP ID (the one with "~") into android/app/src/main/res/values/ads.xml.
 // Debug and profile builds ALWAYS use the test units (clicking your own real ads gets AdMob accounts closed).
 import 'package:flutter/foundation.dart';
 

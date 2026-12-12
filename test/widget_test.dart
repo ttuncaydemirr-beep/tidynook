@@ -152,11 +152,12 @@ void main() {
 
   testWidgets('hint button offers an optional ad when no free hint is left',
       (WidgetTester tester) async {
-    final now = DateTime.now();
+    final now = DateTime(2026, 6, 10, 12);
     final today = '${now.year.toString().padLeft(4, '0')}-'
         '${now.month.toString().padLeft(2, '0')}-'
         '${now.day.toString().padLeft(2, '0')}';
     final progress = Progress(lang: 'en', hintDay: today, hintsUsed: 3);
+    _fixDate(progress, now);
     expect(progress.hintsLeft(now), 0);
     await _pumpApp(tester, progress);
 
@@ -179,7 +180,7 @@ void main() {
     expect(find.text('No ad available right now. Please try again later.'),
         findsOneWidget);
     expect(progress.extraHints, 0);
-    expect(progress.hintsLeft(DateTime.now()), 0);
+    expect(progress.hintsLeft(appNow()), 0);
 
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpWidget(const SizedBox());
@@ -188,6 +189,7 @@ void main() {
   testWidgets('a free hint is used without any offer',
       (WidgetTester tester) async {
     final progress = Progress(lang: 'en');
+    _fixDate(progress, DateTime(2026, 6, 10, 12));
     await _pumpApp(tester, progress);
 
     await tester.tap(find.text('Hint'));
@@ -195,7 +197,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('Watch ad'), findsNothing);
-    expect(progress.hintsLeft(DateTime.now()), 2);
+    expect(progress.hintsLeft(appNow()), 2);
 
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpWidget(const SizedBox());
@@ -204,6 +206,7 @@ void main() {
   testWidgets('rapid hint taps use only one free hint while it plays',
       (WidgetTester tester) async {
     final progress = Progress(lang: 'en');
+    _fixDate(progress, DateTime(2026, 6, 10, 12));
     await _pumpApp(tester, progress);
 
     await tester.tap(find.text('Hint'));
@@ -213,7 +216,7 @@ void main() {
     await tester.tap(find.text('Hint'));
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(progress.hintsLeft(DateTime.now()), 2);
+    expect(progress.hintsLeft(appNow()), 2);
 
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpWidget(const SizedBox());

@@ -1,0 +1,28 @@
+<tr-TR>
+1.3.1 ile iyileştirmeler:
+- Satın alımları geri yüklerken ya da zaten sahip olduğun bir paketi açarken artık yanlışlıkla "Teşekkürler" mesajı çıkmıyor
+- Yavaş internette satın alma kontrolü daha güvenilir
+- Küçük iyileştirmeler ve hata düzeltmeleri
+- Kış etkinliği 15 Ocak'a kadar devam ediyor
+</tr-TR>
+<en-US>
+Improvements in 1.3.1:
+- Restoring purchases or opening a pack you already own no longer shows a "Thank you" message by mistake
+- More reliable purchase check on slow connections
+- Small improvements and bug fixes
+- The winter event runs until 15 January
+</en-US>
+<de-DE>
+Verbesserungen in 1.3.1:
+- Beim Wiederherstellen von Käufen oder bei einem Paket, das dir schon gehört, erscheint kein falsches „Danke" mehr
+- Zuverlässigere Kaufprüfung bei langsamer Verbindung
+- Kleine Verbesserungen und Fehlerbehebungen
+- Das Winterevent läuft bis 15. Januar
+</de-DE>
+<ar>
+تحسينات في 1.3.1:
+- لم تعد رسالة "شكراً" تظهر عن طريق الخطأ عند استعادة المشتريات أو فتح حزمة تملكها بالفعل
+- فحص أكثر موثوقية للمشتريات عند ضعف الاتصال
+- تحسينات صغيرة وإصلاح أخطاء
+- فعالية الشتاء مستمرة حتى 15 يناير
+</ar>
