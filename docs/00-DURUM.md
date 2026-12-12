@@ -1,4 +1,4 @@
-# Tidy Nook: durum (7 Aralık 2026)
+# Tidy Nook: durum (12 Aralık 2026)
 
 ## Yayında / testte
 - Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.3.0 (6)**. Üretim yok (12 testçi × 14 gün şartı).
@@ -22,6 +22,19 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - İnceleme onaylanınca: telefonda `winter_pack` satın alma + "Satın alımları geri yükle" denemesi (lisans testi, ücretsiz).
 - 1.3'ten sonra: odak kuralı gereği yeni özellik yok, sadece hata düzeltme; üretim başvurusu 12 testçi × 14 gün sonra.
 - Banner reklam konusu 5 Aralık Cumartesi 17:00'de yeniden değerlendirilecek (şimdilik kural: banner yok).
+
+## 1.3.1 (7): küçük düzeltme — HAZIR, gönderilemedi (12 Aralık)
+- Tuncay 10 Aralık'ta bu işin onay beklemeden yapılıp birleştirilmesini ve kapalı teste yüklenmesini istedi (tek seferlik izin).
+- Dal `v13-sohbet-131` (commit `68450ae` + bu not): satın alma düzeltmesi (Play'in "restored" bildirdiği ürün,
+  20 sn zaman aşımından sonra gelen geri yükleme cevabı dahil, yeni satın alma sayılmaz: tekrar "Teşekkürler" ve
+  sahte satın alma kaydı yok; zaten sahip olunan pakette `restored`), yeni birim testi, ipucu testlerinde tarih sabitlendi,
+  reklam dosyalarındaki eski açıklamalar düzeltildi (kimlikler aynı), sürüm 1.3.1+7, `store/release-notes-1.3.1.txt` (4 dil).
+- Kod taraması (Sonnet): RTL, kış tarihleri, reklam akışı, taşma, 4 dil anahtarları (282'şer) temiz.
+- ENGEL: 12 Aralık'ta GitHub'a gönderim 403 verdi ("Claude doesn't have GitHub access"). CI, web önizleme kontrolü,
+  birleştirme ve Play yüklemesi YAPILMADI. GitHub bağlantısı yenilenince: dalı gönder → CI yeşil + tr/ar ekran görüntüsü +
+  yayın öncesi kontrol → `main`'e "[play]" ile birleştir → play-log → `v1.3.1` etiketini Tuncay elle atar.
+- 10 Aralık: kapalı test geri bildirim e-postası destek@demirgamesstudio.com eklendi; Tuncay'ın kendi hesabı için yeni bir
+  Google Grubu kapalı teste eklendi (testers-community grubunun yanında).
 
 ## Reklam denetimi (7 Aralık)
 - Google'ın resmî reklam skill'leri `.claude/skills/` altına eklendi ve `main`'e alındı (Tuncay onayı, 7 Aralık). Kaynak notu: `.claude/skills/KAYNAK-google-skills.md`.
