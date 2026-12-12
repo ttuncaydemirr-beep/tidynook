@@ -1,7 +1,7 @@
-# Tidy Nook: durum (12 Aralık 2026)
+# Tidy Nook: durum (13 Aralık 2026)
 
 ## Yayında / testte
-- Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.3.0 (6)**. Üretim yok (12 testçi × 14 gün şartı).
+- Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.3.1 (7)** (13 Aralık; önceki 1.3.0 (6)). Üretim yok (12 testçi × 14 gün şartı).
 - Katılım bağlantısı: https://play.google.com/apps/testing/com.tidynook.game (testçi e-postaları listede olmalı).
 - 3 Aralık: ekip yönetimi ücretli test grubundaki son yeri Tidy Nook'a verdi; kontroller yapıldı
   (bonus kutular parayla satılmıyor, sürpriz kutu reklamla ve rastgele değil; hedef yaş 13+ Play Console'da teyit edildi).
@@ -23,18 +23,22 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - 1.3'ten sonra: odak kuralı gereği yeni özellik yok, sadece hata düzeltme; üretim başvurusu 12 testçi × 14 gün sonra.
 - Banner reklam konusu 5 Aralık Cumartesi 17:00'de yeniden değerlendirilecek (şimdilik kural: banner yok).
 
-## 1.3.1 (7): küçük düzeltme — HAZIR, gönderilemedi (12 Aralık)
-- Tuncay 10 Aralık'ta bu işin onay beklemeden yapılıp birleştirilmesini ve kapalı teste yüklenmesini istedi (tek seferlik izin).
-- Dal `v13-sohbet-131` (commit `68450ae` + bu not): satın alma düzeltmesi (Play'in "restored" bildirdiği ürün,
-  20 sn zaman aşımından sonra gelen geri yükleme cevabı dahil, yeni satın alma sayılmaz: tekrar "Teşekkürler" ve
-  sahte satın alma kaydı yok; zaten sahip olunan pakette `restored`), yeni birim testi, ipucu testlerinde tarih sabitlendi,
-  reklam dosyalarındaki eski açıklamalar düzeltildi (kimlikler aynı), sürüm 1.3.1+7, `store/release-notes-1.3.1.txt` (4 dil).
-- Kod taraması (Sonnet): RTL, kış tarihleri, reklam akışı, taşma, 4 dil anahtarları (282'şer) temiz.
-- ENGEL: 12 Aralık'ta GitHub'a gönderim 403 verdi ("Claude doesn't have GitHub access"). CI, web önizleme kontrolü,
-  birleştirme ve Play yüklemesi YAPILMADI. GitHub bağlantısı yenilenince: dalı gönder → CI yeşil + tr/ar ekran görüntüsü +
-  yayın öncesi kontrol → `main`'e "[play]" ile birleştir → play-log → `v1.3.1` etiketini Tuncay elle atar.
+## 1.3.1 (7): küçük düzeltme — kapalı testte (13 Aralık)
+- Tuncay'ın 10 Aralık'taki tek seferlik izniyle onay/birleştir beklemeden yapıldı. 12 Aralık'taki GitHub 403 engeli 13 Aralık'ta kalktı.
+- İçerik: Play'in "restored" bildirdiği ürün (geç gelen geri yükleme cevabı dahil) yeni satın alma sayılmaz → tekrar "Teşekkürler"
+  ve sahte satın alma kaydı yok; zaten sahip olunan pakette `restored`. Yeni birim testi. İpucu testlerinde tarih sabitlendi.
+  Ayarlardaki sürüm yazısı 4 dilde 1.3.1 (QA'da 1.3.0 kaldığı yakalandı — her sürümde ARB `ver` da güncellenmeli).
+  Reklam dosyalarında sadece açıklamalar düzeltildi. Sürüm notu: `store/release-notes-1.3.1.txt`.
+- Kontrol: dal CI yeşil (https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/49040833585), tr/ar web önizleme
+  (ana ekran + ayarlar), yayın öncesi kontrol (Teknik: ödeme kütüphanesi 0.5.5, targetSdk 36, 16 KB doğrulandı, 199 test geçti),
+  bağımsız denetim: engel yok. Telefonda deneme yapılmadı (testçiler alacak).
+- `main` @ `595dad8` "[play]": https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/49041734493 →
+  play-log "versionCode 7 … PLAY UPLOAD OK", 4 dilde notlar, alpha.
+- `v1.3.1` etiketi Tuncay elle atacak (bu ortamdan etiket gönderimi engelli):
+  https://github.com/ttuncaydemirr-beep/tidynook/releases/new?tag=v1.3.1&target=595dad8f35f94cb8b3634a049808ad6a49f1fe2c
 - 10 Aralık: kapalı test geri bildirim e-postası destek@demirgamesstudio.com eklendi; Tuncay'ın kendi hesabı için yeni bir
   Google Grubu kapalı teste eklendi (testers-community grubunun yanında).
+- Yayın e-postası: gerekmiyor (ilk yayın değil; 5 güncellemede bir kuralı).
 
 ## Reklam denetimi (7 Aralık)
 - Google'ın resmî reklam skill'leri `.claude/skills/` altına eklendi ve `main`'e alındı (Tuncay onayı, 7 Aralık). Kaynak notu: `.claude/skills/KAYNAK-google-skills.md`.
