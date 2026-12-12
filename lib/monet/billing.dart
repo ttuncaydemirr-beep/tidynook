@@ -186,7 +186,8 @@ class Billing {
       return;
     }
     if (owns(id)) {
-      _emit(PurchaseEventKind.success, id);
+      // already owned: not a new purchase (no thank-you, no purchase analytics)
+      _emit(PurchaseEventKind.restored, id);
       return;
     }
     var pd = _products[id];
@@ -205,14 +206,14 @@ class Billing {
         _buying.remove(id);
         // usually ITEM_ALREADY_OWNED: ask Play again
         final owned = await _restoreQuiet();
-        _emit(owned == true && owns(id) ? PurchaseEventKind.success : PurchaseEventKind.failed, id);
+        _emit(owned == true && owns(id) ? PurchaseEventKind.restored : PurchaseEventKind.failed, id);
       }
     } catch (e) {
       _log('buyNonConsumable: $e');
       _buying.remove(id);
       // ITEM_ALREADY_OWNED is also reported as an exception by some plugin versions
       final owned = await _restoreQuiet();
-      _emit(owned == true && owns(id) ? PurchaseEventKind.success : PurchaseEventKind.failed, id);
+      _emit(owned == true && owns(id) ? PurchaseEventKind.restored : PurchaseEventKind.failed, id);
     }
   }
 
@@ -273,6 +274,10 @@ class Billing {
     final failed = <String>{};
     final cancelled = <String>{};
     var sawRestored = false;
+    // Products Play reported as "restored": owned from before, never a new purchase (1.3.1). This also
+    // covers a restore answer that arrives after the 20 s timeout: it must not show "Thank you" again
+    // or log a purchase.
+    final restoredIds = <String>{};
     for (final p in list) {
       final id = p.productID;
       if (!productIds.contains(id)) {
@@ -285,6 +290,7 @@ class Billing {
       }
       if (p.status == PurchaseStatus.restored) {
         sawRestored = true;
+        restoredIds.add(id);
       }
       switch (p.status) {
         case PurchaseStatus.purchased:
@@ -320,12 +326,12 @@ class Billing {
     }
 
     for (final id in bought) {
-      if (_buying.remove(id) || !isRestoreAnswer) {
+      if (_buying.remove(id) || (!isRestoreAnswer && !restoredIds.contains(id))) {
         _emit(PurchaseEventKind.success, id);
       }
     }
     for (final id in pending) {
-      if (_buying.remove(id) || !isRestoreAnswer) {
+      if (_buying.remove(id) || (!isRestoreAnswer && !restoredIds.contains(id))) {
         _emit(PurchaseEventKind.pending, id);
       }
     }

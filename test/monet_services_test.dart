@@ -212,6 +212,27 @@ void main() {
       b.dispose();
     });
 
+    test('a late restore answer grants but is not a new purchase (1.3.1)', () async {
+      final b = Billing(
+        enabled: true,
+        onEntitlements: ({required bool adsRemoved, required bool supporter, bool? winterPack}) {},
+      );
+      final events = <PurchaseEvent>[];
+      final sub = b.events.listen(events.add);
+      // Play answers a restore after the 20 s timeout: no restore is waiting any more
+      await b.debugHandle(<PurchaseDetails>[purchase(Billing.winterPackId, PurchaseStatus.restored)]);
+      await Future<void>.delayed(Duration.zero);
+      expect(b.winterPack, isTrue);
+      expect(events.where((e) => e.kind == PurchaseEventKind.success), isEmpty);
+      // a real purchase still says thank you
+      await b.debugHandle(<PurchaseDetails>[purchase(Billing.removeAdsId, PurchaseStatus.purchased)]);
+      await Future<void>.delayed(Duration.zero);
+      expect(events.map((e) => e.kind), <PurchaseEventKind>[PurchaseEventKind.success]);
+      expect(b.winterPack, isTrue);
+      await sub.cancel();
+      b.dispose();
+    });
+
     test('cached entitlements are known before Play answers', () {
       final b = Billing(
         onEntitlements: ({required bool adsRemoved, required bool supporter, bool? winterPack}) {},
