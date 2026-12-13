@@ -34,8 +34,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
   bağımsız denetim: engel yok. Telefonda deneme yapılmadı (testçiler alacak).
 - `main` @ `595dad8` "[play]": https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/49041734493 →
   play-log "versionCode 7 … PLAY UPLOAD OK", 4 dilde notlar, alpha.
-- `v1.3.1` etiketi Tuncay elle atacak (bu ortamdan etiket gönderimi engelli):
-  https://github.com/ttuncaydemirr-beep/tidynook/releases/new?tag=v1.3.1&target=595dad8f35f94cb8b3634a049808ad6a49f1fe2c
+- `v1.3.1` etiketi Tuncay tarafından atıldı (13 Aralık, `595dad8`): https://github.com/ttuncaydemirr-beep/tidynook/releases/tag/v1.3.1
 - 10 Aralık: kapalı test geri bildirim e-postası destek@demirgamesstudio.com eklendi; Tuncay'ın kendi hesabı için yeni bir
   Google Grubu kapalı teste eklendi (testers-community grubunun yanında).
 - Yayın e-postası: gerekmiyor (ilk yayın değil; 5 güncellemede bir kuralı).
@@ -68,4 +67,4 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - Bazı widget testleri tarih bağımlıydı; 1 Aralık'ta bonus kartı testleri sabit tarihe bağlandı. Yeni testlerde `appNow`'u sabitleyin.
 - Eski dallar (`v11-a/b/c/d/m`, `v12-a/b/c`, `destek-eposta`, `release-1.0.0-webview`) tamamen `main`'de, silinmeyi bekliyor (Tuncay onayı gerekli).
   `v13-a`, `v13-b`, `v13-eposta`, `claude/awesome-galileo-5odyzr`, `claude/charming-goodall-iitrl5` de artık `main`'de / bu dalda; onlar da silinebilir.
-  `v1.3.0` etiketine dokunulmayacak. Eski `build-*` ve `ci-logs-*` sürümleri de temizlenebilir.
+  `v1.3.0` etiketine dokunulmayacak. Eski `build-*` ve `ci-logs-*` sürümleri de temizlenebilir. `v13-sohbet-131` dalı da `main`'de, silinebilir.
