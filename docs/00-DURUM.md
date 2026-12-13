@@ -34,7 +34,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
   (ayarlar), bağımsız denetim (Sonnet): engel yok. Telefonda deneme yapılmadı.
 - `main` @ `79f668c` "[play]": https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/49168825825 →
   play-log "versionCode 8 … PLAY UPLOAD OK", 4 dilde notlar, alpha.
-- `v1.3.2` etiketi Tuncay tarafından atıldı (14 Aralık, `79f668c`): https://github.com/ttuncaydemirr-beep/tidynook/releases/tag/v1.3.2
+- `v1.3.2` etiketi Tuncay tarafından atıldı (14 Aralık). Etiket `00e6096`e bağlandı (yükleme `79f668c`; arada sadece bu DURUM dosyası değişti, kod aynı): https://github.com/ttuncaydemirr-beep/tidynook/releases/tag/v1.3.2
 - Yayın e-postası: gerekmiyor.
 
 ## Üretim başvurusu (sıradaki iş)
