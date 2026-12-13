@@ -77,4 +77,22 @@ class ReviewPrompt {
       _busy = false;
     }
   }
+
+  /// Settings "Rate Tidy Nook" row: opens the game's Google Play page. Not limited by Play's
+  /// review quota, so it always works on a phone. Returns false off-device (web, tests) or if
+  /// Play could not be opened. Never throws.
+  Future<bool> openStoreListing() async {
+    if (!_enabled) {
+      return false;
+    }
+    try {
+      await InAppReview.instance.openStoreListing();
+      return true;
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint('Review: $e');
+      }
+      return false;
+    }
+  }
 }

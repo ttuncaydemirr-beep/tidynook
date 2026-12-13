@@ -397,6 +397,10 @@ class _SettingsBodyState extends State<_SettingsBody> {
               ],
             )),
             row(_LinkRow(
+              text: t.rateGame,
+              onTap: () => unawaited(ctl.services.review.openStoreListing()),
+            )),
+            row(_LinkRow(
               text: t.privacy,
               onTap: () => PrivacyPage.open(context, supportEmail),
             )),

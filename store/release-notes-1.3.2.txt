@@ -1,0 +1,24 @@
+<tr-TR>
+1.3.2 ile yenilikler:
+- Ayarlara "Tidy Nook'a puan ver" eklendi: oyunu beğendiysen Play'de tek dokunuşla puan verebilirsin
+- Küçük iyileştirmeler
+- Kış etkinliği 15 Ocak'a kadar devam ediyor
+</tr-TR>
+<en-US>
+New in 1.3.2:
+- "Rate Tidy Nook" in Settings: if you enjoy the game, rate it on Google Play with one tap
+- Small improvements
+- The winter event runs until 15 January
+</en-US>
+<de-DE>
+Neu in 1.3.2:
+- „Tidy Nook bewerten" in den Einstellungen: Wenn dir das Spiel gefällt, bewerte es mit einem Tipp bei Google Play
+- Kleine Verbesserungen
+- Das Winterevent läuft bis 15. Januar
+</de-DE>
+<ar>
+الجديد في 1.3.2:
+- أضفنا "قيّم Tidy Nook" في الإعدادات: إذا أعجبتك اللعبة، قيّمها على Google Play بلمسة واحدة
+- تحسينات صغيرة
+- فعالية الشتاء مستمرة حتى 15 يناير
+</ar>
