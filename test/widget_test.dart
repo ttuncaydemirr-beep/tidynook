@@ -108,6 +108,14 @@ void main() {
     // UMP does not require the privacy choices row off-device
     expect(find.text('Privacy choices'), findsNothing);
 
+    // 1.3.2: the rate row is there and tapping it is safe off-device
+    final rate = find.text('Rate Tidy Nook');
+    expect(rate, findsOneWidget);
+    await tester.ensureVisible(rate);
+    await tester.tap(rate);
+    await tester.pump();
+    expect(find.text('Rate Tidy Nook'), findsOneWidget);
+
     final row = find.text('Privacy policy');
     expect(row, findsOneWidget);
     await tester.ensureVisible(row);

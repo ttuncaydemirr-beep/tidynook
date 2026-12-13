@@ -86,6 +86,11 @@ void main() {
       expect(asked, isFalse);
       expect(marked, isFalse);
     });
+
+    test('openStoreListing does nothing off-device and never throws (1.3.2)', () async {
+      expect(await ReviewPrompt().openStoreListing(), isFalse);
+      expect(await ReviewPrompt(enabled: false).openStoreListing(), isFalse);
+    });
   });
 
   group('consent', () {
