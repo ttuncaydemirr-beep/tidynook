@@ -40,7 +40,8 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 ## Üretim başvurusu (sıradaki iş)
 - Testers Community'nin hazır form cevapları gerçeğe uymuyor (yapılmamış değişiklikler, anket, ailenin hiç geçmemesi);
   kullanılmayacak. Cevapları Claude gerçeğe göre yazacak; Tuncay Play Console → Kontrol paneli → "Üretim erişimine başvur"dan girer.
-- Testçi sayısı ve 14 günün başlangıç tarihi henüz kayıtlı değil (Tuncay'dan bekleniyor).
+- 14 gün sayacı: 14 Aralık'ta 10. gün (Tuncay) → başlangıç ~5 Aralık, 14. gün 18 Aralık, en erken başvuru 19 Aralık.
+  Cevaplar o zaman hazırlanacak (Tuncay kararı). Testçi sayısı henüz kayıtlı değil; 12'nin altına düşmemeli.
 
 ## 1.3.1 (7): küçük düzeltme — kapalı testte (13 Aralık)
 - Tuncay'ın 10 Aralık'taki tek seferlik izniyle onay/birleştir beklemeden yapıldı. 12 Aralık'taki GitHub 403 engeli 13 Aralık'ta kalktı.
