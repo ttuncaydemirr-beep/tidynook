@@ -1,7 +1,7 @@
-# Tidy Nook: durum (13 Aralık 2026)
+# Tidy Nook: durum (14 Aralık 2026)
 
 ## Yayında / testte
-- Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.3.1 (7)** (13 Aralık; önceki 1.3.0 (6)). Üretim yok (12 testçi × 14 gün şartı).
+- Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.3.2 (8)** (14 Aralık; önceki 1.3.1 (7)). Üretim yok; sıradaki adım üretim başvurusu.
 - Katılım bağlantısı: https://play.google.com/apps/testing/com.tidynook.game (testçi e-postaları listede olmalı).
 - 3 Aralık: ekip yönetimi ücretli test grubundaki son yeri Tidy Nook'a verdi; kontroller yapıldı
   (bonus kutular parayla satılmıyor, sürpriz kutu reklamla ve rastgele değil; hedef yaş 13+ Play Console'da teyit edildi).
@@ -22,6 +22,25 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - İnceleme onaylanınca: telefonda `winter_pack` satın alma + "Satın alımları geri yükle" denemesi (lisans testi, ücretsiz).
 - 1.3'ten sonra: odak kuralı gereği yeni özellik yok, sadece hata düzeltme; üretim başvurusu 12 testçi × 14 gün sonra.
 - Banner reklam konusu 5 Aralık Cumartesi 17:00'de yeniden değerlendirilecek (şimdilik kural: banner yok).
+
+## 1.3.2 (8): Ayarlara "Puan ver" — kapalı testte (14 Aralık)
+- Sebep: Testers Community test raporu (14 Aralık; çökme/hata yok) üç öneri getirdi. Tuncay kararı (14 Aralık):
+  "Puan ver" satırı şimdi (odak kuralına tek seferlik istisna), yeni oyuncu rehberi üretimden sonra,
+  "telefon temasına uy" zaten var (ThemeMode.system), yapılacak iş yok. Başvuru bu sürümden sonra.
+- İçerik: Ayarlarda Destek ile Gizlilik arasında `rateGame` satırı (4 dil) → `InAppReview.openStoreListing()`
+  (kota yok; web/testte hiçbir şey yapmaz). 6. bölümden sonraki otomatik puanlama penceresi aynı. Sürüm yazısı 1.3.2.
+  Yeni testler (monet_services, widget). Sürüm notu: `store/release-notes-1.3.2.txt`.
+- Kontrol: dal CI yeşil (https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/49167127019), tr/ar web önizleme
+  (ayarlar), bağımsız denetim (Sonnet): engel yok. Telefonda deneme yapılmadı.
+- `main` @ `79f668c` "[play]": https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/49168825825 →
+  play-log "versionCode 8 … PLAY UPLOAD OK", 4 dilde notlar, alpha.
+- `v1.3.2` etiketi: Tuncay elle atacak (`79f668c`).
+- Yayın e-postası: gerekmiyor.
+
+## Üretim başvurusu (sıradaki iş)
+- Testers Community'nin hazır form cevapları gerçeğe uymuyor (yapılmamış değişiklikler, anket, ailenin hiç geçmemesi);
+  kullanılmayacak. Cevapları Claude gerçeğe göre yazacak; Tuncay Play Console → Kontrol paneli → "Üretim erişimine başvur"dan girer.
+- Testçi sayısı ve 14 günün başlangıç tarihi henüz kayıtlı değil (Tuncay'dan bekleniyor).
 
 ## 1.3.1 (7): küçük düzeltme — kapalı testte (13 Aralık)
 - Tuncay'ın 10 Aralık'taki tek seferlik izniyle onay/birleştir beklemeden yapıldı. 12 Aralık'taki GitHub 403 engeli 13 Aralık'ta kalktı.
@@ -46,6 +65,8 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - Geçiş reklamında Tidy Nook'un kendi kuralı geçerli; skill'deki öneri yüzünden değişiklik yok (Tuncay kararı, 7 Aralık).
 
 ## Üretim onayından sonraki ilk güncellemede yapılacaklar
+- Yeni oyuncu rehberi (test raporu önerisi, Tuncay kararı 14 Aralık): ilk bölümlerde adım adım, atlanabilir.
+- Android vitals → bellek (P90) kontrolü: Tuncay Play Console'da bakar, Claude adımları söyler (R8 ve DEX 13 Aralık'ta temiz).
 - Reklam kimliklerini GitHub Secrets'a taşı (stüdyo kararı, 7 Aralık): `ADMOB_APP_ID`, `ADMOB_INTERSTITIAL_ID`, `ADMOB_REWARDED_ID`.
   Derleme bunları Secrets'tan alır; `lib/monet/ads_config.dart`, `android/app/src/main/res/values/ads.xml` ve bu dosyadaki
   ("Yayında / testte" → AdMob satırı) ile `docs/REKLAM-DENETIMI-1.3.0.md` içindeki gerçek kimlikler silinir; eski açıklama satırları düzeltilir. Ayrıntı: `docs/REKLAM-DENETIMI-1.3.0.md`.
