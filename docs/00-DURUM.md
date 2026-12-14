@@ -38,7 +38,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - Yayın e-postası: gerekmiyor.
 
 ## Üretim başvurusu (sıradaki iş)
-- Testers Community'nin hazır form cevapları gerçeğe uymuyor (yapılmamış değişiklikler, anket, ailenin hiç geçmemesi);
+- Gerçeğe dayalı cevaplar hazır: `docs/URETIM-BASVURUSU.md` (14 Aralık). Testers Community'nin hazır form cevapları gerçeğe uymuyor (yapılmamış değişiklikler, anket, ailenin hiç geçmemesi);
   kullanılmayacak. Cevapları Claude gerçeğe göre yazacak; Tuncay Play Console → Kontrol paneli → "Üretim erişimine başvur"dan girer.
 - 14 gün sayacı: 14 Aralık'ta 10. gün (Tuncay) → başlangıç ~5 Aralık, 14. gün 18 Aralık, en erken başvuru 19 Aralık.
   Cevaplar o zaman hazırlanacak (Tuncay kararı). Testçi sayısı henüz kayıtlı değil; 12'nin altına düşmemeli.
