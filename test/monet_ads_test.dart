@@ -187,8 +187,8 @@ void main() {
     ads.dispose();
   });
 
-  test('ad content rating is T (13+)', () {
-    expect(AdsConfig.maxAdContentRating, 'T');
+  test('ad content rating is G (general audiences)', () {
+    expect(AdsConfig.maxAdContentRating, 'G');
   });
 
   test('showRewarded is false at once when no rewarded ad is ready', () async {
