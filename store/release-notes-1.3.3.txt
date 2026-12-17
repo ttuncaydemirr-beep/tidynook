@@ -1,0 +1,12 @@
+<tr-TR>
+Reklam içerik sınırı genel izleyici kitlesine uygun olacak şekilde güncellendi.
+</tr-TR>
+<en-US>
+Updated the ad content limit for general audiences.
+</en-US>
+<de-DE>
+Die Altersfreigabe für Werbeinhalte wurde auf Inhalte für alle Altersgruppen begrenzt.
+</de-DE>
+<ar>
+تم تحديث الحد الأقصى لتصنيف محتوى الإعلانات ليناسب الجمهور العام.
+</ar>

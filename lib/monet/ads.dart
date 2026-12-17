@@ -11,7 +11,7 @@
 //    show a hint; the wait still continues. Real devices open the ad within about a second.
 //  - Ads are requested only after UMP says canRequestAds(); loads retry with a growing back-off;
 //    a loaded ad is refreshed after 55 minutes (AdMob ads expire after one hour).
-//  - Max ad content rating T (13+ audience), child-directed treatment and under-age-of-consent tags
+//  - Max ad content rating G (general audiences), child-directed treatment and under-age-of-consent tags
 //    UNSPECIFIED (AdsConfig.maxAdContentRating). Tidy Nook has no banner (owner's Banner Decisions doc).
 // Everything is a no-op on the web, in tests and off Android ([MonetEnv.pluginsEnabled]); nothing throws.
 import 'dart:async';
@@ -461,7 +461,7 @@ class AdMobBackend implements FullScreenAdsBackend {
     try {
       await MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(
-          maxAdContentRating: AdsConfig.maxAdContentRating, // 'T' == MaxAdContentRating.t
+          maxAdContentRating: AdsConfig.maxAdContentRating, // 'G' == MaxAdContentRating.g
           // Not child-directed, but not tagged "no" either: UNSPECIFIED (-1). Explicit on purpose.
           // ignore: deprecated_member_use
           tagForChildDirectedTreatment: TagForChildDirectedTreatment.unspecified,

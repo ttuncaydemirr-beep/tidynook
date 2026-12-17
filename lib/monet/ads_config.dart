@@ -32,10 +32,8 @@ class AdsConfig {
   /// false turns them off everywhere (boxes are still counted, rewarded ads stay).
   static const bool interstitialsEnabled = true;
 
-  /// Highest ad content rating for every ad request (rewarded and interstitial): "T" (teen), matching the
-  /// game's 13+ target audience. The app is not child-directed, but it does not tag itself as
-  /// "not child-directed" either: tagForChildDirectedTreatment stays UNSPECIFIED (see docs/MONETIZATION.md).
-  static const String maxAdContentRating = 'T';
+  /// Highest ad content rating for rewarded and interstitial requests: G (general audiences).
+  static const String maxAdContentRating = 'G';
 
   /// To see the EEA consent form outside the EEA in a DEBUG build:
   /// `flutter run --dart-define=UMP_DEBUG_EEA=true`. No effect in release builds.

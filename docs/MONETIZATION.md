@@ -23,7 +23,7 @@ boxes with the capped rules (owner approved; one switch `AdsConfig.interstitials
 | File | What it does |
 | --- | --- |
 | `lib/monet/env.dart` | `MonetEnv.pluginsEnabled`: true only on a real Android device outside `flutter test`. Every plugin call below is behind it, so on the web, in widget tests and on desktop everything is a silent no-op (no platform channel, no pending timer). |
-| `lib/monet/ads_config.dart` | Ad unit IDs (Google TEST IDs now, `TODO(owner)` slots for the real ones; interstitial + rewarded only). Debug/profile builds always use test IDs. `interstitialsEnabled` switch, `maxAdContentRating = 'T'`. |
+| `lib/monet/ads_config.dart` | Ad unit IDs (Google TEST IDs now, `TODO(owner)` slots for the real ones; interstitial + rewarded only). Debug/profile builds always use test IDs. `interstitialsEnabled` switch, `maxAdContentRating = 'G'`. |
 | `lib/monet/ad_rules.dart` | Pure pacing rules, free-hints-per-day rules, placement names + `AdsState` (the persisted counters, an interface so lib/monet does not import Progress). |
 | `lib/monet/consent.dart` | Google UMP consent (EEA/UK/CH), the "when may the form appear" gate, Firebase consent signals. |
 | `lib/monet/ads.dart` | `Ads`: interstitial + rewarded, privacy options. `AdMobBackend` is the real SDK side. |
@@ -236,7 +236,7 @@ In `flutter test` nothing touches a plugin: `Ads(state: MemoryAdsState())`, `Bil
 
 - `AdsConfig.interstitialsEnabled` (`true`, owner approved): one switch for all interstitials. With `false`,
   `maybeInterstitial` never shows anything (it still counts boxes); rewarded ads are unaffected.
-- Every ad request (rewarded and interstitial) uses `RequestConfiguration(maxAdContentRating: 'T')`: teen-rated
+- Every ad request (rewarded and interstitial) uses `RequestConfiguration(maxAdContentRating: 'G')`: general-audience
   content at most, matching the 13+ target audience in Play Console. `tagForChildDirectedTreatment` and
   `tagForUnderAgeOfConsent` are set to UNSPECIFIED (-1): the game is not made for children, but it does not tag
   requests as "not child-directed" either. If the owner ever adds under-13 age groups in Play Console, this must
@@ -276,7 +276,7 @@ Do these in order. Until steps 1-3 are done the game runs fine and shows Google'
 4. In the app: **Ad units > Add ad unit**, two times (no banner: owner's Banner Decisions doc):
    - **Interstitial**, name "Tidy Nook between boxes";
    - **Rewarded**, name "Tidy Nook rewarded" (reward: 1, "hint" - the value is not used by the game).
-   In the app's **Blocking controls > Sensitive categories / Ad content rating**, choose max rating **T** (Teen)
+   In the app's **Blocking controls > Sensitive categories / Ad content rating**, choose max rating **G** (General audiences)
    to match the code.
 5. Copy the two **ad unit IDs** (they contain `/`) into `lib/monet/ads_config.dart`:
    `releaseInterstitialId`, `releaseRewardedId`.
@@ -356,6 +356,6 @@ arrives at 19:00 (Android 13+ asks for permission first).
 | Format | Where | Status |
 | --- | --- | --- |
 | Banner | nowhere | **None, per the owner's Banner Decisions doc** (no widget, no ad unit, no request). |
-| Rewarded | hint button after the free hints of the day (`kFreeHintsPerDay` = 3), surprise box, streak save | On; always optional ("Watch ad" / "No thanks"); max content rating T. |
+| Rewarded | hint button after the free hints of the day (`kFreeHintsPerDay` = 3), surprise box, streak save | On; always optional ("Watch ad" / "No thanks"); max content rating G. |
 | Interstitial | only when leaving a win card; rules in `ad_rules.dart` | ON (owner approved the capped rules); one switch `AdsConfig.interstitialsEnabled`; never waits for a load. |
 | Purchases | `remove_ads`, `supporter_pack` | On (Play Billing). |
