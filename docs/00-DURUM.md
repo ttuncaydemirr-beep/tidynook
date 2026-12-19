@@ -6,7 +6,7 @@
   Testçi olmayan hesapla mağazadan temiz kurulum: sorun yok (Tuncay, 19 Aralık).
 - 1.3.3 (9): reklam içerik sınırı T → **G** (Miyo'nun Families reddinden sonra önlem; AdMob panelinde de G + hassas kategori
   engelleri Tuncay tarafından yapıldı). `c29e7ff` "[play]" (17 Aralık, Codex/ChatGPT dalı `codex/admob-rating-g`, PR #2).
-  CI: https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/50068882179 . **`v1.3.3` etiketi henüz yok** (`c29e7ff`). Etiketleri artık Claude atar (Tuncay kararı 19 Aralık); buradan git/API engelli, bulut tarayıcıyla GitHub sürüm sayfasından atılır.
+  CI: https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/50068882179 . `v1.3.3` etiketi Claude tarafından atıldı (19 Aralık, `c29e7ff`): https://github.com/ttuncaydemirr-beep/tidynook/releases/tag/v1.3.3 . Etiketleri artık Claude atar (Tuncay kararı 19 Aralık): git/API engelli, bulut tarayıcıda GitHub'a giriş açık, sürüm sayfasından atılır.
   Not: G sınırı tek başına Families uyumu değildir; oyun 13+ ve Families programında değil. G reklam talebini daraltır (gelir
   düşebilir); ilk hafta verisiyle T'ye dönüş ayrıca değerlendirilecek (CEO kararı).
 - Katılım bağlantısı: https://play.google.com/apps/testing/com.tidynook.game (testçi e-postaları listede olmalı).
