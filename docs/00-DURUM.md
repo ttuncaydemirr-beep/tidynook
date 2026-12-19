@@ -72,6 +72,12 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - Gerçek reklam kimliklerinin depoda olması: **bilinen, planlı; başvurudan sonra** (aşağıdaki listede).
 - Geçiş reklamında Tidy Nook'un kendi kuralı geçerli; skill'deki öneri yüzünden değişiklik yok (Tuncay kararı, 7 Aralık).
 
+## Not: AdMob mağaza bağlantısı (19 Aralık 2026, Zarfla sohbetinden, Tuncay isteği)
+- AdMob'da Tidy Nook mağazaya bağlı değildi ("Sınırlı reklam sunumu — mağaza ekleyin"); yani üretimden beri reklam geliri büyük ölçüde kısıtlıydı.
+- 19 Aralık'ta Tuncay onayıyla bulut tarayıcıdan bağlandı: AdMob uygulaması `ca-app-pub-3269207938446570~1262405262` ↔ Google Play `com.tidynook.game`, uygulama doğrulandı.
+- Durum: AdMob incelemesi sürüyor ("Hazırlanıyor"), genelde 2–3 gün; o zamana kadar reklam sunumu sınırlı. Sonuç Tuncay'ın e-postasına gelir. app-ads.txt stüdyo sitesinde zaten yayında (aynı yayıncı kimliği).
+- Bu sohbetin yapacağı: 21–24 Aralık reklam yapılandırma kontrolünde AdMob onay durumunu "Hazır" olarak teyit et; reklam ölçümünü (gün 1 = 18 Aralık) bu kısıtı hesaba katarak yorumla.
+
 ## Üretim sonrası 15 günlük plan (gün 1 = 18 Aralık; GM Yardımcısı önerisi GM-311, GM onayı)
 - 18–20 Aralık: başlangıç ölçümü (Play Console/AdMob rakamlarını Tuncay paylaşır; veri azsa "bilinmiyor"), mağaza sayfası teyidi,
   testçi olmayan hesapla temiz kurulum.
