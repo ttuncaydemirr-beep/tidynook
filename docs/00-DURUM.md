@@ -1,7 +1,14 @@
-# Tidy Nook: durum (14 Aralık 2026)
+# Tidy Nook: durum (19 Aralık 2026)
 
 ## Yayında / testte
-- Play: `com.tidynook.game`, kapalı test (alpha) kanalında **1.3.2 (8)** (14 Aralık; önceki 1.3.1 (7)). Üretim yok; sıradaki adım üretim başvurusu.
+- Play: `com.tidynook.game` **ÜRETİMDE (herkese açık)**: **1.3.3 (9)** (Tuncay bildirimi, 18 Aralık). Üretim erişimi onaylandı.
+  Tuncay cihazda denedi: reklamdan dönüş, ödüllü ipucu, satın alımları geri yükleme geçti.
+  Açık: testçi olmayan bir hesapla mağazadan temiz kurulum denemesi.
+- 1.3.3 (9): reklam içerik sınırı T → **G** (Miyo'nun Families reddinden sonra önlem; AdMob panelinde de G + hassas kategori
+  engelleri Tuncay tarafından yapıldı). `c29e7ff` "[play]" (17 Aralık, Codex/ChatGPT dalı `codex/admob-rating-g`, PR #2).
+  CI: https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/50068882179 . **`v1.3.3` etiketi yok — Tuncay `c29e7ff`e atmalı.**
+  Not: G sınırı tek başına Families uyumu değildir; oyun 13+ ve Families programında değil. G reklam talebini daraltır (gelir
+  düşebilir); ilk hafta verisiyle T'ye dönüş ayrıca değerlendirilecek (CEO kararı).
 - Katılım bağlantısı: https://play.google.com/apps/testing/com.tidynook.game (testçi e-postaları listede olmalı).
 - 3 Aralık: ekip yönetimi ücretli test grubundaki son yeri Tidy Nook'a verdi; kontroller yapıldı
   (bonus kutular parayla satılmıyor, sürpriz kutu reklamla ve rastgele değil; hedef yaş 13+ Play Console'da teyit edildi).
@@ -37,8 +44,8 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - `v1.3.2` etiketi Tuncay tarafından atıldı (14 Aralık). Etiket `00e6096`e bağlandı (yükleme `79f668c`; arada sadece bu DURUM dosyası değişti, kod aynı): https://github.com/ttuncaydemirr-beep/tidynook/releases/tag/v1.3.2
 - Yayın e-postası: gerekmiyor.
 
-## Üretim başvurusu (sıradaki iş)
-- Gerçeğe dayalı cevaplar hazır: `docs/URETIM-BASVURUSU.md` (14 Aralık). Testers Community'nin hazır form cevapları gerçeğe uymuyor (yapılmamış değişiklikler, anket, ailenin hiç geçmemesi);
+## Üretim başvurusu (TAMAM — onaylandı, 18 Aralık'ta üretimde)
+- Kullanılan cevap taslağı: `docs/URETIM-BASVURUSU.md` (14 Aralık). Testers Community'nin hazır form cevapları gerçeğe uymuyor (yapılmamış değişiklikler, anket, ailenin hiç geçmemesi);
   kullanılmayacak. Cevapları Claude gerçeğe göre yazacak; Tuncay Play Console → Kontrol paneli → "Üretim erişimine başvur"dan girer.
 - 14 gün sayacı: 14 Aralık'ta 10. gün (Tuncay) → başlangıç ~5 Aralık, 14. gün 18 Aralık, en erken başvuru 19 Aralık.
   Cevaplar o zaman hazırlanacak (Tuncay kararı). Testçi sayısı henüz kayıtlı değil; 12'nin altına düşmemeli.
@@ -65,6 +72,13 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - Gerçek reklam kimliklerinin depoda olması: **bilinen, planlı; başvurudan sonra** (aşağıdaki listede).
 - Geçiş reklamında Tidy Nook'un kendi kuralı geçerli; skill'deki öneri yüzünden değişiklik yok (Tuncay kararı, 7 Aralık).
 
+## Üretim sonrası 15 günlük plan (gün 1 = 18 Aralık; GM Yardımcısı önerisi GM-311, GM onayı)
+- 18–20 Aralık: başlangıç ölçümü (Play Console/AdMob rakamlarını Tuncay paylaşır; veri azsa "bilinmiyor"), mağaza sayfası teyidi,
+  testçi olmayan hesapla temiz kurulum.
+- 21–24 Aralık: yeni oyuncu rehberi (ayrı dal) + reklam yapılandırma kontrolü (ayrı dal). 24 Aralık: ilk hafta değerlendirmesi.
+- 25–28 Aralık: birleştirme ve kapalı test (alpha) QA. 29 Aralık–1 Ocak: çıkış kararı (yayın zorunlu değil; aday ya da engel kaydı).
+- Yayın, birleştirme ve hesap ayarları CEO onayıyla. Yeni çocuk analitiği eklenmez.
+
 ## Üretim onayından sonraki ilk güncellemede yapılacaklar
 - Yeni oyuncu rehberi (test raporu önerisi, Tuncay kararı 14 Aralık): ilk bölümlerde adım adım, atlanabilir.
 - Android vitals → bellek (P90) kontrolü: Tuncay Play Console'da bakar, Claude adımları söyler (R8 ve DEX 13 Aralık'ta temiz).
@@ -85,7 +99,7 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
   `?winter=1` kış etkinliğini açar (sadece web).
 
 ## Açık konular
-- meryem.castamo@gmail.com: gelen kutusu dolu, mailler gitmiyor.
+- Bir testçinin gelen kutusu dolu, mailler gitmiyor (kişisel e-posta bu açık depodan kaldırıldı, 19 Aralık; geçmişte duruyor, geçmiş temizliği CEO onayı ister).
 - Bazı widget testleri tarih bağımlıydı; 1 Aralık'ta bonus kartı testleri sabit tarihe bağlandı. Yeni testlerde `appNow`'u sabitleyin.
 - Eski dallar (`v11-a/b/c/d/m`, `v12-a/b/c`, `destek-eposta`, `release-1.0.0-webview`) tamamen `main`'de, silinmeyi bekliyor (Tuncay onayı gerekli).
   `v13-a`, `v13-b`, `v13-eposta`, `claude/awesome-galileo-5odyzr`, `claude/charming-goodall-iitrl5` de artık `main`'de / bu dalda; onlar da silinebilir.
