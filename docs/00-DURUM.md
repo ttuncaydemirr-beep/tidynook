@@ -75,7 +75,8 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 ## Not: AdMob mağaza bağlantısı (19 Aralık 2026, Zarfla sohbetinden, Tuncay isteği)
 - AdMob'da Tidy Nook mağazaya bağlı değildi ("Sınırlı reklam sunumu — mağaza ekleyin"); yani üretimden beri reklam geliri büyük ölçüde kısıtlıydı.
 - 19 Aralık'ta Tuncay onayıyla bulut tarayıcıdan bağlandı: AdMob uygulaması `ca-app-pub-3269207938446570~1262405262` ↔ Google Play `com.tidynook.game`, uygulama doğrulandı.
-- Durum: AdMob incelemesi sürüyor ("Hazırlanıyor"), genelde 2–3 gün; o zamana kadar reklam sunumu sınırlı. Sonuç Tuncay'ın e-postasına gelir. app-ads.txt stüdyo sitesinde zaten yayında (aynı yayıncı kimliği).
+- **21 Aralık: AdMob onayı geldi — "Hazır / Reklam sunma etkin"** (bulut tarayıcıyla kontrol edildi). Reklam kısıtı kalktı; 18–20 Aralık reklam rakamları kısıtlı dönemdir.
+- (Eski) Durum: AdMob incelemesi sürüyordu ("Hazırlanıyor"), genelde 2–3 gün; o zamana kadar reklam sunumu sınırlı. Sonuç Tuncay'ın e-postasına gelir. app-ads.txt stüdyo sitesinde zaten yayında (aynı yayıncı kimliği).
 - Bu sohbetin yapacağı: 21–24 Aralık reklam yapılandırma kontrolünde AdMob onay durumunu "Hazır" olarak teyit et; reklam ölçümünü (gün 1 = 18 Aralık) bu kısıtı hesaba katarak yorumla.
 
 ## Üretim sonrası 15 günlük plan (gün 1 = 18 Aralık; GM Yardımcısı önerisi GM-311, GM onayı)
