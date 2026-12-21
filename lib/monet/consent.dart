@@ -18,6 +18,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ads_config.dart';
 import 'env.dart';
+import 'ad_personalization.dart';
 
 /// Pure decision logic for WHEN the consent form may be shown (unit-tested).
 class ConsentFormGate {
@@ -293,6 +294,7 @@ class Consent {
     try {
       final req = (await ConsentInformation.instance.getPrivacyOptionsRequirementStatus()) ==
           PrivacyOptionsRequirementStatus.required;
+      await AdPersonalization.refresh(); // before any ad request
       final can = await ConsentInformation.instance.canRequestAds();
       final changed = req != _privacyRequired || can != _canRequestAds;
       final becameReady = can && !_canRequestAds;

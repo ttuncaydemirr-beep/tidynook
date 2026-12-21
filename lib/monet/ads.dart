@@ -25,6 +25,7 @@ import 'ad_rules.dart';
 import 'ads_config.dart';
 import 'consent.dart';
 import 'env.dart';
+import 'ad_personalization.dart';
 
 /// The SDK side of full-screen ads. [AdMobBackend] is the real one; tests use a fake.
 abstract class FullScreenAdsBackend {
@@ -672,7 +673,7 @@ class AdMobBackend implements FullScreenAdsBackend {
     try {
       InterstitialAd.load(
         adUnitId: AdsConfig.interstitialId,
-        request: const AdRequest(),
+        request: AdPersonalization.request(),
         adLoadCallback: InterstitialAdLoadCallback(
           onAdLoaded: (InterstitialAd ad) {
             if (gen == _genI) {
@@ -729,7 +730,7 @@ class AdMobBackend implements FullScreenAdsBackend {
     try {
       RewardedAd.load(
         adUnitId: AdsConfig.rewardedId,
-        request: const AdRequest(),
+        request: AdPersonalization.request(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
             if (gen == _genR) {
