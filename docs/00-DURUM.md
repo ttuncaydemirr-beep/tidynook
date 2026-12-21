@@ -86,6 +86,13 @@ Plan: `docs/V1_3_PLAN.md` (Contract A, B ve C 1.3 dolu).
 - 25–28 Aralık: birleştirme ve kapalı test (alpha) QA. 29 Aralık–1 Ocak: çıkış kararı (yayın zorunlu değil; aday ya da engel kaydı).
 - Yayın, birleştirme ve hesap ayarları CEO onayıyla. Yeni çocuk analitiği eklenmez.
 
+## Ölçüm: 21 Aralık (gün 4) — Claude, bulut tarayıcıdan
+- Play Console (son 28 gün): cihaz edinme 12, aylık etkin cihaz 23, Play satın alma geliri yok.
+- AdMob (son 7 gün): istek 390, eşleşme oranı %90,77, gösterim 2, tahmini kazanç ₺0,17 (Aralık toplamı ₺0,19).
+- Yorum: G sınırı reklam bulmayı engellemiyor (eşleşme ~%91). Asıl darboğaz gösterim: 390 isteğe karşılık 2 gösterim, yani
+  reklamlar yükleniyor ama oyuncu az ve reklamın çıktığı ana (3 kutuda bir, ilk 3 bölüm hariç; ödüllü isteğe bağlı) az ulaşılıyor.
+  Öneri: G kalsın; gelir için önce oyuncu sayısı ve oyunda kalma (yeni oyuncu rehberi, mağaza sayfası) gerekiyor.
+
 ## Üretim onayından sonraki ilk güncellemede yapılacaklar
 - Yeni oyuncu rehberi (test raporu önerisi, Tuncay kararı 14 Aralık): ilk bölümlerde adım adım, atlanabilir.
 - Android vitals → bellek (P90) kontrolü: Tuncay Play Console'da bakar, Claude adımları söyler (R8 ve DEX 13 Aralık'ta temiz).
