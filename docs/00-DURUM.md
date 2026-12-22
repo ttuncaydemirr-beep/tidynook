@@ -1,10 +1,10 @@
 # Tidy Nook: durum (22 Aralık 2026)
 
-## 1.3.4 (10): kişiselleştirilmemiş reklam — kapalı teste yükleniyor (22 Aralık)
+## 1.3.4 (10): kişiselleştirilmemiş reklam — kapalı testte, Google incelemesinde (22 Aralık)
 - CEO kararı (22 Aralık): avukat yanıtına kadar, izin formu çıkmayan ülkelerde (Türkiye dahil) reklam kişiselleştirilmez
   (`lib/monet/ad_personalization.dart`). Dal `claude/npa`, CEO "birleştir" dedi. Dal CI yeşil:
   https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/50917856426 ; bağımsız denetim uygun. Telefonda denenmeli.
-- 22 Aralık 09:58: CEO kapalı teste yüklemeyi onayladı; yükleme bu kayıtla başlatıldı.
+- 22 Aralık 09:58: CEO kapalı teste yüklemeyi onayladı; yükleme tamamlandı (Alpha, 1.3.4 (10)); 10:24'te Google incelemesindeydi. Üretim hâlâ 1.3.3 (9).
 - Sürüm notu: `store/release-notes-1.3.4.txt`. Sırada: telefonda deneme, CEO üretim onayı, sonra Play (ilk aşama en fazla %20) ve `v1.3.4` etiketi.
 
 ## Yayında / testte
