@@ -1,4 +1,10 @@
-# Tidy Nook: durum (19 Aralık 2026)
+# Tidy Nook: durum (22 Aralık 2026)
+
+## 1.3.4 (10): kişiselleştirilmemiş reklam — ana dalda, Play'e YÜKLENMEDİ (22 Aralık)
+- CEO kararı (22 Aralık): avukat yanıtına kadar, izin formu çıkmayan ülkelerde (Türkiye dahil) reklam kişiselleştirilmez
+  (`lib/monet/ad_personalization.dart`). Dal `claude/npa`, CEO "birleştir" dedi. Dal CI yeşil:
+  https://github.com/ttuncaydemirr-beep/tidynook/actions/runs/50917856426 ; bağımsız denetim uygun. Telefonda denenmeli.
+- Sürüm notu: `store/release-notes-1.3.4.txt`. Sırada: CEO yayın onayı, sonra Play (ilk aşama en fazla %20) ve `v1.3.4` etiketi.
 
 ## Yayında / testte
 - Play: `com.tidynook.game` **ÜRETİMDE (herkese açık)**: **1.3.3 (9)** (Tuncay bildirimi, 18 Aralık). Üretim erişimi onaylandı.

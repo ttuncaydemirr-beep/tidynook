@@ -107,7 +107,7 @@
       }
     }
   },
-  "ver": "Version 1.3.3",
+  "ver": "Version 1.3.4",
   "@ver": {
     "description": "App version label shown in settings"
   },
