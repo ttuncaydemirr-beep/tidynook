@@ -1,0 +1,23 @@
+group = "com.demirgamesstudio.yassinyali"
+version = "0.1.0"
+
+apply plugin: "com.android.library"
+
+android {
+    namespace = "com.demirgamesstudio.yassinyali"
+    compileSdk = 36
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        // age-signals 0.0.6 en az API 24 ister.
+        minSdk = 24
+    }
+}
+
+dependencies {
+    implementation "com.google.android.play:age-signals:0.0.6"
+}

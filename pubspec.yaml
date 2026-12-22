@@ -11,6 +11,8 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  dgs_yas_sinyali: # ortak yaş sinyali parçası; varsayılan kapalı, uygulama çağırmıyor
+    path: packages/dgs_yas_sinyali
   intl: any
   flutter_svg: ^2.3.0
   shared_preferences: ^2.5.6
