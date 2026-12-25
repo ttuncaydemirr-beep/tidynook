@@ -35,7 +35,7 @@ def kart(src,dst,k):
     ys=[y for y in range(200,712) if sum(abs(a-b) for a,b in zip(n(y),(255,252,246)))<6];assert ys
     a,b=ys[0]-7,ys[-1]+7
     m=Image.new('L',im.size,0);d=ImageDraw.Draw(m);rr=lambda x0,y0,x1,y1,q:d.rounded_rectangle([v*k for v in (x0,y0,x1,y1)],q*k,fill=255)
-    rr(54.5,139,357.5,421,26);rr(46,a,374,b,27)
+    rr(54.5,139,357.5,421,26);rr(45.5,a,370,b,28)
     im.putalpha(m);im.crop([int(v*k) for v in (26,128,386,722)]).save(dst);print('kart',a,b)
 def html(l,i):
     d,dc,z,zc,mu,vu=R[i];a,b,s=T[l][i];rtl=l=='ar';W,H=1080,1920
