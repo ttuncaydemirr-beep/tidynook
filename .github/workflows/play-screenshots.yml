@@ -1,0 +1,31 @@
+# Play telefon ekran görüntülerini store/screenshots-1.3.3 klasöründen yeniler (4 dil). CEO onayı: 25 Aralık 2026.
+# Önce eskiler yedeklenir; kayıt iletisinde [gorsel-yaz] yoksa Play'de bir şey değişmez.
+name: Play screenshots
+
+on:
+  push:
+    branches: [ 'sohbet/magaza-gorselleri' ]
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: pip install --quiet "google-api-python-client==2.160.0" "google-auth==2.38.0"
+      - name: Backup live screenshots
+        run: python3 tool/play_screenshots.py backup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eski-gorseller
+          path: eski-gorseller
+          if-no-files-found: error
+          retention-days: 90
+      - name: Replace screenshots
+        if: contains(github.event.head_commit.message, '[gorsel-yaz]')
+        run: python3 tool/play_screenshots.py apply
